@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""
+Assemble vendored Magic UI components into a single plain-JS module that can be
+inlined into the Nexus dashboard IIFE bundle.
+
+Input : dashboard-plugin/vendor/magicui/js/*.js   (esbuild transpiled)
+Output: dashboard-plugin/nexus/dashboard/dist/magicui.js  (plain IIFE fragment)
+
+Rules:
+  - React comes from the host  -> `var React = SDK.React`
+  - cn comes from the host     -> `var cn = SDK.utils.cn`
+  - components that import `motion/react` are SKIPPED (host has no motion)
+  - CSS keyframes / cssVars from the Magic UI registry are emitted as a
+    <style> string the plugin injects once.
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.expanduser("~/projects/evonexus-migration")
+VEND = os.path.join(ROOT, "dashboard-plugin/vendor/magicui")
+JS = os.path.join(VEND, "js")
+REGISTRY = "/tmp/mui-registry.json"
+OUT = os.path.join(ROOT, "dashboard-plugin/nexus/dashboard/dist/magicui.js")
+
+# components to include (order matters: no interdependencies, alphabetical fine)
+WANT = [
+    "animated-circular-progress-bar",
+    "animated-gradient-text",
+    "animated-shiny-text",
+    "aurora-text",
+    "marquee",
+    "meteors",
+    "neon-gradient-card",
+    "particles",
+    "pulsating-button",
+    "retro-grid",
+    "shine-border",
+]
+
+
+def strip_module(src: str) -> str:
+    """Remove import statements and export blocks; keep declarations."""
+    # drop `"use client";`
+    src = re.sub(r'^\s*"use client";\s*\n', "", src, flags=re.M)
+    # drop import statements (single- and multi-line)
+    src = re.sub(r"^import\s+[\s\S]*?from\s+['\"][^'\"]+['\"];\s*\n", "", src, flags=re.M)
+    src = re.sub(r"^import\s+['\"][^'\"]+['\"];\s*\n", "", src, flags=re.M)
+    # drop trailing `export { A, B };`
+    src = re.sub(r"^export\s*\{[^}]*\};\s*$", "", src, flags=re.M)
+    # `export function X` / `export const X` -> plain declaration
+    src = re.sub(r"^export\s+(function|const|class)\s", r"\1 ", src, flags=re.M)
+    # stray blank runs
+    src = re.sub(r"\n{3,}", "\n\n", src)
+    return src.strip()
+
+
+def _kebab(prop: str) -> str:
+    """camelCase CSS property -> kebab-case (boxShadow -> box-shadow)."""
+    if prop.startswith("--") or "-" in prop or prop in ("from", "to"):
+        return prop
+    return re.sub(r"(?<!^)(?=[A-Z])", "-", prop).lower()
+
+
+def _rule(sel: str, body: dict, indent: int = 0) -> str:
+    """Render one CSS rule, recursing into nested selector blocks."""
+    pad = "  " * indent
+    out = [f"{pad}{sel} {{"]
+    for k, v in body.items():
+        if isinstance(v, dict):
+            out.append(_rule(k, v, indent + 1))
+        else:
+            out.append(f"{pad}  {_kebab(k)}: {v};")
+    out.append(f"{pad}}}")
+    return "\n".join(out)
+
+
+
+def collect_css() -> str:
+    """Build real CSS: @keyframes + the .animate-* utility classes they need.
+
+    The Magic UI registry stores keyframes as nested objects
+    (``{"@keyframes shine": {"0%": {"background-position": "0% 0%"}}}``) and
+    the animation vars WITHOUT the leading ``--``
+    (``cssVars.theme = {"animate-shine": "shine var(--duration) infinite linear"}``).
+    The host Tailwind build has none of these utilities, so we emit the
+    keyframes AND the matching ``.animate-*`` classes explicitly.
+    """
+    reg = json.load(open(REGISTRY))
+    by_name = {i["name"]: i for i in reg.get("items", [])}
+    chunks: list[str] = []
+
+    for name in WANT:
+        item = by_name.get(name) or {}
+
+        # 1. @keyframes
+        for kf, body in (item.get("css") or {}).items():
+            if isinstance(body, dict):
+                chunks.append(_rule(kf, body))
+            else:
+                chunks.append(f"{kf} {{\n  {body}\n}}")
+
+        # 2. .animate-* utility classes from cssVars.theme
+        for var, value in (item.get("cssVars") or {}).get("theme", {}).items():
+            cls = var[2:] if var.startswith("--") else var
+            chunks.append(f".{cls} {{\n  animation: {value};\n}}")
+
+    # keyframes the components reference but the registry never declares
+    chunks.append(_rule("@keyframes background-position-spin", {
+        "from": {"background-position": "top center"},
+        "to": {"background-position": "bottom center"},
+    }))
+    return "\n\n".join(chunks)
+
+
+
+
+def main() -> int:
+    parts = []
+    included, skipped = [], []
+    for name in WANT:
+        p = os.path.join(JS, f"{name}.js")
+        if not os.path.isfile(p):
+            skipped.append((name, "no transpiled file"))
+            continue
+        src = open(p, encoding="utf-8").read()
+        if "motion/react" in src:
+            skipped.append((name, "needs motion"))
+            continue
+        parts.append(f"// ── Magic UI · {name} " + "─" * 40 + "\n" + strip_module(src))
+        included.append(name)
+
+    body = "\n\n".join(parts)
+    css = collect_css()
+
+    out = (
+        "// =====================================================================\n"
+        "// Magic UI components (vendored, MIT) — https://magicui.design\n"
+        "// Generated by dashboard-plugin/build_magicui.py — do not edit by hand.\n"
+        "// All components here are dependency-free (no framer-motion).\n"
+        "// =====================================================================\n"
+        "(function () {\n"
+        '  "use strict";\n'
+        "  var SDK = window.__HERMES_PLUGIN_SDK__;\n"
+        "  var React = SDK.React;\n"
+        "  var cn = SDK.utils.cn;\n"
+        "  var MUI = {};\n"
+        "\n"
+        f"{body}\n"
+        "\n"
+        "  // ---------------------------------------------------------- style tag\n"
+        "  MUI.__css = " + json.dumps(css) + ";\n"
+        "  MUI.injectStyles = function () {\n"
+        '    if (document.getElementById("magicui-keyframes")) return;\n'
+        '    var s = document.createElement("style");\n'
+        '    s.id = "magicui-keyframes";\n'
+        "    s.textContent = MUI.__css;\n"
+        "    document.head.appendChild(s);\n"
+        "  };\n"
+        "\n"
+        + "".join(f"  MUI.{n.replace('-', '_')} = {camel(n)};\n" for n in included)
+        + "\n"
+        "  window.__MAGICUI__ = MUI;\n"
+        "})();\n"
+    )
+
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, "w", encoding="utf-8").write(out)
+
+    print(f"wrote {OUT}  ({len(out)} bytes)")
+    print(f"included ({len(included)}): {', '.join(included)}")
+    if skipped:
+        print(f"skipped  ({len(skipped)}): " + ", ".join(f"{n} [{r}]" for n, r in skipped))
+    return 0
+
+
+def camel(name: str) -> str:
+    return "".join(p.capitalize() for p in name.split("-"))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

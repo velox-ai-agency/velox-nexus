@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+*.egg-info/
+.nox/
+.coverage
+.hermes/
+*.log
+.DS_Store

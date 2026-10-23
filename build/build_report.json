@@ -1,0 +1,192 @@
+[
+  {
+    "agent": "apex-architect",
+    "status": "existed",
+    "detail": "10 skills, 9600B SOUL"
+  },
+  {
+    "agent": "aria-hr",
+    "status": "existed",
+    "detail": "9 skills, 23513B SOUL"
+  },
+  {
+    "agent": "atlas-project",
+    "status": "existed",
+    "detail": "7 skills, 22470B SOUL"
+  },
+  {
+    "agent": "bolt-executor",
+    "status": "existed",
+    "detail": "8 skills, 9187B SOUL"
+  },
+  {
+    "agent": "canvas-designer",
+    "status": "existed",
+    "detail": "4 skills, 8589B SOUL"
+  },
+  {
+    "agent": "clawdia-assistant",
+    "status": "existed",
+    "detail": "21 skills, 23926B SOUL"
+  },
+  {
+    "agent": "compass-planner",
+    "status": "existed",
+    "detail": "6 skills, 11274B SOUL"
+  },
+  {
+    "agent": "dex-data",
+    "status": "existed",
+    "detail": "11 skills, 23116B SOUL"
+  },
+  {
+    "agent": "echo-analyst",
+    "status": "existed",
+    "detail": "5 skills, 8065B SOUL"
+  },
+  {
+    "agent": "flow-git",
+    "status": "existed",
+    "detail": "5 skills, 7078B SOUL"
+  },
+  {
+    "agent": "flux-finance",
+    "status": "existed",
+    "detail": "11 skills, 22481B SOUL"
+  },
+  {
+    "agent": "grid-tester",
+    "status": "existed",
+    "detail": "5 skills, 7823B SOUL"
+  },
+  {
+    "agent": "hawk-debugger",
+    "status": "existed",
+    "detail": "5 skills, 8582B SOUL"
+  },
+  {
+    "agent": "helm-conductor",
+    "status": "existed",
+    "detail": "7 skills, 11319B SOUL"
+  },
+  {
+    "agent": "kai-personal-assistant",
+    "status": "existed",
+    "detail": "12 skills, 25484B SOUL"
+  },
+  {
+    "agent": "lens-reviewer",
+    "status": "existed",
+    "detail": "6 skills, 8071B SOUL"
+  },
+  {
+    "agent": "lex-legal",
+    "status": "existed",
+    "detail": "9 skills, 24371B SOUL"
+  },
+  {
+    "agent": "lumen-learning",
+    "status": "existed",
+    "detail": "15 skills, 12616B SOUL"
+  },
+  {
+    "agent": "mako-marketing",
+    "status": "existed",
+    "detail": "17 skills, 23201B SOUL"
+  },
+  {
+    "agent": "mentor-courses",
+    "status": "existed",
+    "detail": "6 skills, 21619B SOUL"
+  },
+  {
+    "agent": "mirror-retro",
+    "status": "existed",
+    "detail": "4 skills, 9780B SOUL"
+  },
+  {
+    "agent": "nex-sales",
+    "status": "existed",
+    "detail": "10 skills, 22450B SOUL"
+  },
+  {
+    "agent": "nova-product",
+    "status": "existed",
+    "detail": "11 skills, 23631B SOUL"
+  },
+  {
+    "agent": "oath-verifier",
+    "status": "existed",
+    "detail": "4 skills, 7893B SOUL"
+  },
+  {
+    "agent": "oracle",
+    "status": "existed",
+    "detail": "23 skills, 21177B SOUL"
+  },
+  {
+    "agent": "pixel-social-media",
+    "status": "existed",
+    "detail": "22 skills, 21427B SOUL"
+  },
+  {
+    "agent": "prism-scientist",
+    "status": "existed",
+    "detail": "9 skills, 8432B SOUL"
+  },
+  {
+    "agent": "probe-qa",
+    "status": "existed",
+    "detail": "5 skills, 7172B SOUL"
+  },
+  {
+    "agent": "pulse-community",
+    "status": "existed",
+    "detail": "10 skills, 22452B SOUL"
+  },
+  {
+    "agent": "quill-writer",
+    "status": "existed",
+    "detail": "8 skills, 6589B SOUL"
+  },
+  {
+    "agent": "raven-critic",
+    "status": "existed",
+    "detail": "6 skills, 8871B SOUL"
+  },
+  {
+    "agent": "sage-strategy",
+    "status": "existed",
+    "detail": "7 skills, 21634B SOUL"
+  },
+  {
+    "agent": "scout-explorer",
+    "status": "existed",
+    "detail": "4 skills, 7488B SOUL"
+  },
+  {
+    "agent": "scroll-docs",
+    "status": "existed",
+    "detail": "4 skills, 7738B SOUL"
+  },
+  {
+    "agent": "trail-tracer",
+    "status": "existed",
+    "detail": "4 skills, 8730B SOUL"
+  },
+  {
+    "agent": "vault-security",
+    "status": "existed",
+    "detail": "5 skills, 7946B SOUL"
+  },
+  {
+    "agent": "zara-cs",
+    "status": "existed",
+    "detail": "7 skills, 24916B SOUL"
+  },
+  {
+    "agent": "zen-simplifier",
+    "status": "existed",
+    "detail": "3 skills, 7692B SOUL"
+  }
+]

@@ -1,0 +1,534 @@
+{
+  "source": {
+    "repo": "https://github.com/evolution-foundation/evo-nexus",
+    "commit": null,
+    "local": "/Users/h/projects/evonexus-migration/gh-source/.claude"
+  },
+  "counts": {
+    "agents": 38,
+    "skills": 193,
+    "assigned": 193,
+    "unassigned": 0,
+    "shared": 74
+  },
+  "unassigned": [],
+  "bad_names": {},
+  "agents": {
+    "apex-architect": {
+      "skills": [
+        "dev-ask",
+        "dev-deep-dive",
+        "dev-deep-interview",
+        "dev-external-context",
+        "dev-plan",
+        "dev-sciomc",
+        "dev-trace",
+        "dev-verify",
+        "dev-visual-verdict",
+        "obs-obsidian-cli"
+      ],
+      "skill_count": 10
+    },
+    "aria-hr": {
+      "skills": [
+        "hr-comp-analysis",
+        "hr-draft-offer",
+        "hr-interview-prep",
+        "hr-onboarding",
+        "hr-org-planning",
+        "hr-people-report",
+        "hr-performance-review",
+        "hr-policy-lookup",
+        "hr-recruiting-pipeline"
+      ],
+      "skill_count": 9
+    },
+    "atlas-project": {
+      "skills": [
+        "pm-metrics-review",
+        "pm-product-brainstorming",
+        "pm-roadmap-update",
+        "pm-stakeholder-update",
+        "pm-synthesize-research",
+        "pm-write-spec",
+        "prod-review-todoist"
+      ],
+      "skill_count": 7
+    },
+    "bolt-executor": {
+      "skills": [
+        "dev-autopilot",
+        "dev-cancel",
+        "dev-deepinit",
+        "dev-learner",
+        "dev-ralph",
+        "dev-ralplan",
+        "dev-remember",
+        "dev-sciomc"
+      ],
+      "skill_count": 8
+    },
+    "canvas-designer": {
+      "skills": [
+        "ai-image-creator",
+        "dev-skillify",
+        "dev-visual-verdict",
+        "obs-json-canvas"
+      ],
+      "skill_count": 4
+    },
+    "clawdia-assistant": {
+      "skills": [
+        "gog-calendar",
+        "gog-followups",
+        "gog-tasks",
+        "int-fathom",
+        "int-sync-meetings",
+        "int-telegram",
+        "ops-capacity-plan",
+        "ops-change-request",
+        "ops-compliance-tracking",
+        "ops-process-doc",
+        "ops-process-optimization",
+        "ops-risk-assessment",
+        "ops-runbook",
+        "ops-status-report",
+        "ops-vendor-review",
+        "prod-end-of-day",
+        "prod-good-morning",
+        "prod-memory-management",
+        "prod-review-todoist",
+        "prod-trends",
+        "salve"
+      ],
+      "skill_count": 21
+    },
+    "compass-planner": {
+      "skills": [
+        "dev-ask",
+        "dev-deep-interview",
+        "dev-plan",
+        "dev-ralplan",
+        "pm-synthesize-research",
+        "pm-write-spec"
+      ],
+      "skill_count": 6
+    },
+    "dex-data": {
+      "skills": [
+        "data-analyze",
+        "data-build-dashboard",
+        "data-create-viz",
+        "data-explore",
+        "data-statistical-analysis",
+        "data-validate",
+        "data-write-query",
+        "db-mongo",
+        "db-mysql",
+        "db-postgres",
+        "db-redis"
+      ],
+      "skill_count": 11
+    },
+    "echo-analyst": {
+      "skills": [
+        "data-explore",
+        "dev-deep-interview",
+        "pm-metrics-review",
+        "pm-synthesize-research",
+        "prod-trends"
+      ],
+      "skill_count": 5
+    },
+    "flow-git": {
+      "skills": [
+        "dev-project-session-manager",
+        "dev-release",
+        "dev-trace",
+        "int-github-review",
+        "int-linear-review"
+      ],
+      "skill_count": 5
+    },
+    "flux-finance": {
+      "skills": [
+        "fin-audit-support",
+        "fin-close-management",
+        "fin-daily-pulse",
+        "fin-financial-statements",
+        "fin-journal-entry",
+        "fin-journal-entry-prep",
+        "fin-monthly-close-kickoff",
+        "fin-reconciliation",
+        "fin-sox-testing",
+        "fin-variance-analysis",
+        "fin-weekly-report"
+      ],
+      "skill_count": 11
+    },
+    "grid-tester": {
+      "skills": [
+        "dev-autopilot",
+        "dev-deepinit",
+        "dev-ultraqa",
+        "dev-verify",
+        "dev-visual-verdict"
+      ],
+      "skill_count": 5
+    },
+    "hawk-debugger": {
+      "skills": [
+        "dev-ask",
+        "dev-deep-dive",
+        "dev-deep-interview",
+        "dev-trace",
+        "dev-verify"
+      ],
+      "skill_count": 5
+    },
+    "helm-conductor": {
+      "skills": [
+        "create-heartbeat",
+        "dev-autopilot",
+        "dev-configure-notifications",
+        "dev-project-session-manager",
+        "dev-team",
+        "manage-heartbeats",
+        "prod-dashboard"
+      ],
+      "skill_count": 7
+    },
+    "kai-personal-assistant": {
+      "skills": [
+        "gog-calendar",
+        "gog-email-draft",
+        "gog-email-send",
+        "gog-email-triage",
+        "gog-followups",
+        "gog-tasks",
+        "int-sync-meetings",
+        "int-telegram",
+        "int-todoist",
+        "prod-end-of-day",
+        "prod-good-morning",
+        "pulse-daily"
+      ],
+      "skill_count": 12
+    },
+    "lens-reviewer": {
+      "skills": [
+        "dev-ask",
+        "dev-ccg",
+        "dev-verify",
+        "dev-visual-verdict",
+        "int-github-review",
+        "int-linear-review"
+      ],
+      "skill_count": 6
+    },
+    "lex-legal": {
+      "skills": [
+        "legal-brief",
+        "legal-compliance-check",
+        "legal-meeting-briefing",
+        "legal-response",
+        "legal-review-contract",
+        "legal-risk-assessment",
+        "legal-signature-request",
+        "legal-triage-nda",
+        "legal-vendor-check"
+      ],
+      "skill_count": 9
+    },
+    "lumen-learning": {
+      "skills": [
+        "knowledge-admin",
+        "knowledge-browse",
+        "knowledge-ingest",
+        "knowledge-organize",
+        "knowledge-query",
+        "knowledge-summarize",
+        "learn-capture",
+        "learn-quiz",
+        "learn-review",
+        "learn-stats",
+        "obs-defuddle",
+        "obs-json-canvas",
+        "obs-obsidian-bases",
+        "obs-obsidian-cli",
+        "obs-obsidian-markdown"
+      ],
+      "skill_count": 15
+    },
+    "mako-marketing": {
+      "skills": [
+        "int-instagram",
+        "int-linkedin",
+        "int-youtube",
+        "mkt-autoresearch",
+        "mkt-brand-review",
+        "mkt-campaign-plan",
+        "mkt-competitive-brief",
+        "mkt-content-creation",
+        "mkt-draft-content",
+        "mkt-email-sequence",
+        "mkt-experiment",
+        "mkt-performance-report",
+        "mkt-quality-gate",
+        "mkt-seo-audit",
+        "mkt-seo-ops",
+        "social-content-strategy",
+        "social-context"
+      ],
+      "skill_count": 17
+    },
+    "mentor-courses": {
+      "skills": [
+        "create-goal",
+        "dev-skillify",
+        "knowledge-organize",
+        "knowledge-summarize",
+        "learn-capture",
+        "learn-review"
+      ],
+      "skill_count": 6
+    },
+    "mirror-retro": {
+      "skills": [
+        "dev-remember",
+        "dev-trace",
+        "pm-metrics-review",
+        "pm-stakeholder-update"
+      ],
+      "skill_count": 4
+    },
+    "nex-sales": {
+      "skills": [
+        "int-asaas",
+        "int-bling",
+        "int-evo-crm",
+        "int-evolution-api",
+        "int-omie",
+        "int-stripe",
+        "mkt-autoresearch",
+        "mkt-campaign-plan",
+        "mkt-competitive-brief",
+        "mkt-email-sequence"
+      ],
+      "skill_count": 10
+    },
+    "nova-product": {
+      "skills": [
+        "pm-metrics-review",
+        "pm-product-brainstorming",
+        "pm-roadmap-update",
+        "pm-write-spec",
+        "prod-activation-plan",
+        "prod-dashboard",
+        "prod-end-of-day",
+        "prod-good-morning",
+        "prod-memory-management",
+        "prod-review-todoist",
+        "prod-trends"
+      ],
+      "skill_count": 11
+    },
+    "oath-verifier": {
+      "skills": [
+        "dev-ask",
+        "dev-ultraqa",
+        "dev-verify",
+        "dev-visual-verdict"
+      ],
+      "skill_count": 4
+    },
+    "oracle": {
+      "skills": [
+        "create-agent",
+        "create-command",
+        "create-goal",
+        "create-heartbeat",
+        "create-integration",
+        "create-routine",
+        "create-ticket",
+        "dev-mcp-setup",
+        "dev-team",
+        "initial-setup",
+        "int-evolution-go",
+        "manage-heartbeats",
+        "plugin-health",
+        "plugin-install",
+        "plugin-list",
+        "plugin-marketplace",
+        "plugin-security-scan",
+        "plugin-uninstall",
+        "plugin-update",
+        "prod-activation-plan",
+        "salve",
+        "schedule-task",
+        "trigger-registry",
+        "workspace-share"
+      ],
+      "skill_count": 23
+    },
+    "pixel-social-media": {
+      "skills": [
+        "int-instagram",
+        "int-linkedin",
+        "int-youtube",
+        "social-analytics-report",
+        "social-audience-growth-tracker",
+        "social-carousel-writer",
+        "social-content-calendar",
+        "social-content-pattern-analyzer",
+        "social-content-repurposer",
+        "social-content-strategy",
+        "social-context",
+        "social-hook-writer",
+        "social-instagram-report",
+        "social-linkedin-report",
+        "social-optimization-advisor",
+        "social-performance-analyzer",
+        "social-platform-strategy",
+        "social-post-writer",
+        "social-thread-writer",
+        "social-x-longform",
+        "social-youtube-report",
+        "social-yt-competitive"
+      ],
+      "skill_count": 22
+    },
+    "prism-scientist": {
+      "skills": [
+        "data-analyze",
+        "data-build-dashboard",
+        "data-create-viz",
+        "data-explore",
+        "data-statistical-analysis",
+        "data-validate",
+        "data-write-query",
+        "db-mysql",
+        "db-postgres"
+      ],
+      "skill_count": 9
+    },
+    "probe-qa": {
+      "skills": [
+        "dev-ask",
+        "dev-deepinit",
+        "dev-ultraqa",
+        "dev-verify",
+        "dev-visual-verdict"
+      ],
+      "skill_count": 5
+    },
+    "pulse-community": {
+      "skills": [
+        "discord-create-channel",
+        "discord-get-messages",
+        "discord-list-channels",
+        "discord-manage-channel",
+        "discord-send-message",
+        "pulse-daily",
+        "pulse-faq-sync",
+        "pulse-monthly",
+        "pulse-weekly",
+        "social-audience-growth-tracker"
+      ],
+      "skill_count": 10
+    },
+    "quill-writer": {
+      "skills": [
+        "create-ticket",
+        "dev-skillify",
+        "knowledge-organize",
+        "knowledge-query",
+        "knowledge-summarize",
+        "obs-defuddle",
+        "obs-json-canvas",
+        "obs-obsidian-markdown"
+      ],
+      "skill_count": 8
+    },
+    "raven-critic": {
+      "skills": [
+        "dev-ask",
+        "dev-ccg",
+        "dev-verify",
+        "dev-visual-verdict",
+        "mkt-quality-gate",
+        "prod-review-todoist"
+      ],
+      "skill_count": 6
+    },
+    "sage-strategy": {
+      "skills": [
+        "create-goal",
+        "mkt-competitive-brief",
+        "pm-roadmap-update",
+        "pm-synthesize-research",
+        "sage-competitive-analysis",
+        "sage-okr-review",
+        "sage-strategy-digest"
+      ],
+      "skill_count": 7
+    },
+    "scout-explorer": {
+      "skills": [
+        "dev-ask",
+        "dev-deep-dive",
+        "dev-deepinit",
+        "dev-external-context"
+      ],
+      "skill_count": 4
+    },
+    "scroll-docs": {
+      "skills": [
+        "dev-ask",
+        "dev-external-context",
+        "int-github-review",
+        "knowledge-query"
+      ],
+      "skill_count": 4
+    },
+    "trail-tracer": {
+      "skills": [
+        "dev-deep-dive",
+        "dev-deep-interview",
+        "dev-remember",
+        "dev-trace"
+      ],
+      "skill_count": 4
+    },
+    "vault-security": {
+      "skills": [
+        "dev-ask",
+        "dev-ccg",
+        "dev-mcp-setup",
+        "dev-verify",
+        "plugin-security-scan"
+      ],
+      "skill_count": 5
+    },
+    "zara-cs": {
+      "skills": [
+        "create-ticket",
+        "cs-customer-escalation",
+        "cs-customer-research",
+        "cs-draft-response",
+        "cs-kb-article",
+        "cs-ticket-triage",
+        "int-telegram"
+      ],
+      "skill_count": 7
+    },
+    "zen-simplifier": {
+      "skills": [
+        "dev-ai-slop-cleaner",
+        "dev-verify",
+        "dev-visual-verdict"
+      ],
+      "skill_count": 3
+    }
+  }
+}

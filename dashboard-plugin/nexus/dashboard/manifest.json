@@ -1,0 +1,13 @@
+{
+  "name": "nexus",
+  "label": "Nexus",
+  "description": "EvoNexus roster dashboard — 38 agents, 193 skills, routines, kanban.",
+  "icon": "Sparkles",
+  "version": "1.0.0",
+  "tab": {
+    "path": "/nexus",
+    "position": "after:skills"
+  },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

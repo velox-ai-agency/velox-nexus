@@ -1,0 +1,10 @@
+# EvoNexus workspace configuration
+# Schema: docs/reference/workspace-yaml.md
+# Read by every agent before starting work — owner, company, language, timezone, name.
+
+name: "Velox-AI"
+owner: "Hisham Abulnaga"
+company: "Velox-AI"
+timezone: "Africa/Cairo"
+language: "ar"
+port: 8080

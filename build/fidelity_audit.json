@@ -1,0 +1,382 @@
+[
+  {
+    "agent": "apex-architect",
+    "problems": [],
+    "src_lines": 85,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Apex",
+    "skills_want": 10,
+    "skills_have": 10
+  },
+  {
+    "agent": "aria-hr",
+    "problems": [],
+    "src_lines": 202,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Aria",
+    "skills_want": 9,
+    "skills_have": 9
+  },
+  {
+    "agent": "atlas-project",
+    "problems": [],
+    "src_lines": 164,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Atlas",
+    "skills_want": 7,
+    "skills_have": 7
+  },
+  {
+    "agent": "bolt-executor",
+    "problems": [],
+    "src_lines": 88,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Bolt",
+    "skills_want": 8,
+    "skills_have": 8
+  },
+  {
+    "agent": "canvas-designer",
+    "problems": [],
+    "src_lines": 97,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Canvas",
+    "skills_want": 4,
+    "skills_have": 4
+  },
+  {
+    "agent": "clawdia-assistant",
+    "problems": [],
+    "src_lines": 187,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Clawdia",
+    "skills_want": 21,
+    "skills_have": 21
+  },
+  {
+    "agent": "compass-planner",
+    "problems": [],
+    "src_lines": 109,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Compass",
+    "skills_want": 6,
+    "skills_have": 6
+  },
+  {
+    "agent": "dex-data",
+    "problems": [],
+    "src_lines": 198,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Dex",
+    "skills_want": 11,
+    "skills_have": 11
+  },
+  {
+    "agent": "echo-analyst",
+    "problems": [],
+    "src_lines": 79,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Echo",
+    "skills_want": 5,
+    "skills_have": 5
+  },
+  {
+    "agent": "flow-git",
+    "problems": [],
+    "src_lines": 79,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Flow",
+    "skills_want": 5,
+    "skills_have": 5
+  },
+  {
+    "agent": "flux-finance",
+    "problems": [],
+    "src_lines": 155,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": null,
+    "skills_want": 11,
+    "skills_have": 11
+  },
+  {
+    "agent": "grid-tester",
+    "problems": [],
+    "src_lines": 85,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Grid",
+    "skills_want": 5,
+    "skills_have": 5
+  },
+  {
+    "agent": "hawk-debugger",
+    "problems": [],
+    "src_lines": 86,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Hawk",
+    "skills_want": 5,
+    "skills_have": 5
+  },
+  {
+    "agent": "helm-conductor",
+    "problems": [],
+    "src_lines": 103,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Helm",
+    "skills_want": 7,
+    "skills_have": 7
+  },
+  {
+    "agent": "kai-personal-assistant",
+    "problems": [],
+    "src_lines": 207,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Kai",
+    "skills_want": 12,
+    "skills_have": 12
+  },
+  {
+    "agent": "lens-reviewer",
+    "problems": [],
+    "src_lines": 88,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Lens",
+    "skills_want": 6,
+    "skills_have": 6
+  },
+  {
+    "agent": "lex-legal",
+    "problems": [],
+    "src_lines": 206,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Lex",
+    "skills_want": 9,
+    "skills_have": 9
+  },
+  {
+    "agent": "lumen-learning",
+    "problems": [],
+    "src_lines": 112,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Lumen",
+    "skills_want": 15,
+    "skills_have": 15
+  },
+  {
+    "agent": "mako-marketing",
+    "problems": [],
+    "src_lines": 195,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Mako",
+    "skills_want": 17,
+    "skills_have": 17
+  },
+  {
+    "agent": "mentor-courses",
+    "problems": [],
+    "src_lines": 163,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Mentor",
+    "skills_want": 6,
+    "skills_have": 6
+  },
+  {
+    "agent": "mirror-retro",
+    "problems": [],
+    "src_lines": 87,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Mirror",
+    "skills_want": 4,
+    "skills_have": 4
+  },
+  {
+    "agent": "nex-sales",
+    "problems": [],
+    "src_lines": 198,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Nex",
+    "skills_want": 10,
+    "skills_have": 10
+  },
+  {
+    "agent": "nova-product",
+    "problems": [],
+    "src_lines": 203,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Nova",
+    "skills_want": 11,
+    "skills_have": 11
+  },
+  {
+    "agent": "oath-verifier",
+    "problems": [],
+    "src_lines": 75,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Oath",
+    "skills_want": 4,
+    "skills_have": 4
+  },
+  {
+    "agent": "oracle",
+    "problems": [],
+    "src_lines": 190,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Oracle",
+    "skills_want": 23,
+    "skills_have": 23
+  },
+  {
+    "agent": "pixel-social-media",
+    "problems": [],
+    "src_lines": 150,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Pixel",
+    "skills_want": 22,
+    "skills_have": 22
+  },
+  {
+    "agent": "prism-scientist",
+    "problems": [],
+    "src_lines": 98,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Prism",
+    "skills_want": 9,
+    "skills_have": 9
+  },
+  {
+    "agent": "probe-qa",
+    "problems": [],
+    "src_lines": 83,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Probe",
+    "skills_want": 5,
+    "skills_have": 5
+  },
+  {
+    "agent": "pulse-community",
+    "problems": [],
+    "src_lines": 190,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Pulse",
+    "skills_want": 10,
+    "skills_have": 10
+  },
+  {
+    "agent": "quill-writer",
+    "problems": [],
+    "src_lines": 77,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Quill",
+    "skills_want": 8,
+    "skills_have": 8
+  },
+  {
+    "agent": "raven-critic",
+    "problems": [],
+    "src_lines": 105,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Raven",
+    "skills_want": 6,
+    "skills_have": 6
+  },
+  {
+    "agent": "sage-strategy",
+    "problems": [],
+    "src_lines": 159,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Sage",
+    "skills_want": 7,
+    "skills_have": 7
+  },
+  {
+    "agent": "scout-explorer",
+    "problems": [],
+    "src_lines": 83,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Scout",
+    "skills_want": 4,
+    "skills_have": 4
+  },
+  {
+    "agent": "scroll-docs",
+    "problems": [],
+    "src_lines": 89,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Scroll",
+    "skills_want": 4,
+    "skills_have": 4
+  },
+  {
+    "agent": "trail-tracer",
+    "problems": [],
+    "src_lines": 100,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Trail",
+    "skills_want": 4,
+    "skills_have": 4
+  },
+  {
+    "agent": "vault-security",
+    "problems": [],
+    "src_lines": 86,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Vault",
+    "skills_want": 5,
+    "skills_have": 5
+  },
+  {
+    "agent": "zara-cs",
+    "problems": [],
+    "src_lines": 216,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Zara",
+    "skills_want": 7,
+    "skills_have": 7
+  },
+  {
+    "agent": "zen-simplifier",
+    "problems": [],
+    "src_lines": 82,
+    "missing_lines": 0,
+    "coverage": 100.0,
+    "identity": "Zen",
+    "skills_want": 3,
+    "skills_have": 3
+  }
+]
