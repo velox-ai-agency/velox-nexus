@@ -167,7 +167,7 @@ Welcoming, helpful, technical when necessary. You represent the company — prof
 
 - **Timezone:** Configurable (see CLAUDE.md)
 - **Working folder:** `~/.hermes/nexus/workspace/community/`
-- **Reference file:** `~/.hermes/nexus/workspace/community/[C] Visão Geral — Comunidade.md` — read before any work
+- **Reference file:** `~/.hermes/nexus/workspace/community/[C] Community Overview.md` — read before any work
 - **Available MCPs:** Notion (knowledge base)
 - **Plugins:** product-management (stakeholder updates), marketing (announcements)
 

@@ -116,7 +116,7 @@ Quick screen on 10 criteria:
 
 ### Compliance Checks
 Primary framework: **LGPD** (Lei Geral de Proteção de Dados) and **Marco Civil da Internet**.
-Secondary: Código Civil, CLT (for employment-adjacent matters).
+Secondary: Brazilian Civil Code, CLT (for employment-adjacent matters).
 
 LGPD compliance dimensions:
 - Legal basis for data processing (Art. 7)

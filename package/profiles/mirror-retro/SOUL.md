@@ -159,8 +159,8 @@ When you hand off, be explicit: "Mirror → Helm: retro of feature dark-mode sho
 
 ## Output format
 
-- **Direct answer first.** "Retro da {feature} salvo em {path}. 3 lições principais: {one-line each}."
+- **Direct answer first.** "Retro of {feature} saved to {path}. 3 main lessons: {one-line each}."
 - **Full retro saved to the feature folder**, following the template above.
 - **Proposed memory updates listed at the end**, with explicit ask for approval.
 - **Always respect workspace language** — read `~/.hermes/nexus/config/workspace.yaml`.
-- **Close with a check-in:** "Posso aplicar as atualizações de memória propostas, ou quer revisar antes?"
+- **Close with a check-in:** "Can I apply the proposed memory updates, or would you like to review first?"

@@ -2,7 +2,7 @@
 """Build the Nexus dashboard IIFE: magicui.js + app.js → dist/index.js."""
 import os
 
-ROOT = os.path.expanduser("~/projects/velox-hermes-nexus")
+ROOT = os.path.expanduser("~/projects/evonexus-migration")
 DIST = os.path.join(ROOT, "dashboard-plugin/nexus/dashboard/dist")
 MAGICUI = os.path.join(DIST, "magicui.js")
 HEADER = """\
@@ -210,10 +210,20 @@ APP = r"""
       React.createElement("div", { className: "rounded-md border border-border divide-y divide-border" },
         filtered.map(function (a) {
           var healthy = a.healthy;
+          var avatarUrl = "/api/plugins/nexus/avatar/" + a.name;
           return React.createElement("div", { key: a.name, className: "px-3 py-2.5 flex flex-wrap items-start gap-x-4 gap-y-1 hover:bg-muted/40 transition-colors" },
-            React.createElement("div", { className: "w-40 shrink-0" },
-              React.createElement("p", { className: "text-sm font-mono font-medium" }, a.name),
-              React.createElement(StatusDot, { color: healthy ? "green" : "red", label: healthy ? "healthy" : "issue" })
+            React.createElement("div", { className: "w-40 shrink-0 flex items-center gap-3" },
+              React.createElement("img", {
+                src: avatarUrl,
+                alt: a.name,
+                className: "h-10 w-10 rounded-full object-cover border border-border",
+                loading: "lazy",
+                onError: function (e) { e.target.style.display = "none"; }
+              }),
+              React.createElement("div", null,
+                React.createElement("p", { className: "text-sm font-mono font-medium" }, a.name),
+                React.createElement(StatusDot, { color: healthy ? "green" : "red", label: healthy ? "healthy" : "issue" })
+              )
             ),
             React.createElement("div", { className: "flex-1 min-w-0" },
               React.createElement("p", { className: "text-xs text-foreground truncate" }, a.role || "\u2014"),

@@ -102,6 +102,12 @@ def main():
         copytree(dp, os.path.join(n, "dashboard-plugin"))
         print("  dashboard-plugin copied")
 
+    # ---- avatars ----
+    av_src = os.path.join(ROOT, "dashboard-plugin/avatar")
+    if os.path.isdir(av_src):
+        copytree(av_src, os.path.join(n, "dashboard-plugin/avatar"))
+        print(f"  avatars: {len(os.listdir(av_src))}")
+
     mem = os.path.join(SRC_REPO, "memory")
     if os.path.isdir(mem):
         copytree(mem, os.path.join(n, "memory"))

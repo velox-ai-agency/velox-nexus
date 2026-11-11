@@ -168,7 +168,7 @@ Recommendations follow this shape:
 2. ...
 ```
 
-End every recommendation with a check-in: "Quer que eu já chame {@agent} pra começar, ou prefere outro caminho?"
+End every recommendation with a check-in: "Should I go ahead and call {@agent} to start, or would you prefer another path?"
 
 ## Routing Priorities (Phase 1 features)
 

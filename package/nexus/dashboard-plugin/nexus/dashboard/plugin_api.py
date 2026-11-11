@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter
+from fastapi.responses import FileResponse
 
 router = APIRouter()
 
@@ -281,3 +282,29 @@ async def health() -> dict:
         "source_present": _manifest_path().is_file(),
         "project": str(_project()),
     }
+
+
+def _avatar_dir() -> Path:
+    """Avatar directory in the installed nexus home."""
+    return _hermes_home() / "nexus" / "dashboard-plugin" / "avatar"
+
+
+@router.get("/avatar/{agent}")
+async def avatar(agent: str) -> FileResponse:
+    """Serve agent avatar image (JPG)."""
+    avatar_path = _avatar_dir() / f"{agent}.jpg"
+    if avatar_path.is_file():
+        return FileResponse(avatar_path, media_type="image/jpeg")
+    # Fallback: return 404 with empty response
+    from fastapi import HTTPException
+    raise HTTPException(status_code=404, detail="Avatar not found")
+
+
+@router.get("/avatars")
+async def avatars_index() -> dict:
+    """List all available avatars."""
+    av_dir = _avatar_dir()
+    if not av_dir.is_dir():
+        return {"avatars": [], "total": 0}
+    files = [f.stem for f in av_dir.iterdir() if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}]
+    return {"avatars": sorted(files), "total": len(files)}
