@@ -34,7 +34,7 @@ def _project() -> Path:
     env = os.environ.get("NEXUS_PROJECT")
     if env:
         return Path(env)
-    return Path.home() / "projects" / "evonexus-migration"
+    return Path.home() / "projects" / "velox-hermes-nexus"
 
 
 def _profiles_dir() -> Path:

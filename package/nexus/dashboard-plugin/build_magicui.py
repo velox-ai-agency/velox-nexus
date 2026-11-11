@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-ROOT = os.path.expanduser("~/projects/evonexus-migration")
+ROOT = os.path.expanduser("~/projects/velox-hermes-nexus")
 VEND = os.path.join(ROOT, "dashboard-plugin/vendor/magicui")
 JS = os.path.join(VEND, "js")
 REGISTRY = "/tmp/mui-registry.json"

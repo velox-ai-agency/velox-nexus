@@ -12,7 +12,7 @@ Checks per profile:
 """
 import hashlib, json, os, re, sys
 
-ROOT = os.path.expanduser("~/projects/evonexus-migration")
+ROOT = os.path.expanduser("~/projects/velox-hermes-nexus")
 SRC  = os.path.join(ROOT, "gh-source")
 CL   = os.path.join(SRC, ".claude")
 PROF = os.path.expanduser("~/.hermes/profiles")

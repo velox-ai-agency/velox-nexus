@@ -2,7 +2,7 @@
 """Build the Nexus dashboard IIFE: magicui.js + app.js → dist/index.js."""
 import os
 
-ROOT = os.path.expanduser("~/projects/evonexus-migration")
+ROOT = os.path.expanduser("~/projects/velox-hermes-nexus")
 DIST = os.path.join(ROOT, "dashboard-plugin/nexus/dashboard/dist")
 MAGICUI = os.path.join(DIST, "magicui.js")
 HEADER = """\

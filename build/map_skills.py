@@ -2,7 +2,7 @@
 """Build the EvoNexus agent -> Hermes profile + skills mapping manifest."""
 import json, os, re, sys
 
-ROOT = os.path.expanduser("~/projects/evonexus-migration")
+ROOT = os.path.expanduser("~/projects/velox-hermes-nexus")
 SRC  = os.path.join(ROOT, "gh-source/.claude")
 OUT  = os.path.join(ROOT, "build")
 

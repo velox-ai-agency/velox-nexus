@@ -8,7 +8,7 @@ Build 38 Hermes profiles from EvoNexus agents.
 """
 import argparse, json, os, re, shutil, subprocess, sys, time
 
-ROOT = os.path.expanduser("~/projects/evonexus-migration")
+ROOT = os.path.expanduser("~/projects/velox-hermes-nexus")
 SRC  = os.path.join(ROOT, "gh-source")
 CL   = os.path.join(SRC, ".claude")
 PROF = os.path.expanduser("~/.hermes/profiles")
