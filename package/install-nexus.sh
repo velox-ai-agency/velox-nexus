@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  Nexus installer — deploys the 38-agent EvoNexus roster into Hermes.
+#  Velox-Hermes-Nexus installer — deploys the 38-agent Velox-Hermes-Nexus roster into Hermes.
 #
 #  Usage:
 #     ./install-nexus.sh                 # install from the package/ next to this script
@@ -41,7 +41,7 @@ run()    { if [[ $DRY -eq 1 ]]; then echo "  [dry] $*"; else "$@"; fi; }
 
 echo
 echo "════════════════════════════════════════════════"
-echo "  Nexus installer — 38-agent EvoNexus for Hermes"
+echo "  Velox-Hermes-Nexus installer — 38-agent Velox-Hermes-Nexus roster for Hermes"
 echo "════════════════════════════════════════════════"
 echo
 
@@ -126,7 +126,7 @@ c_ok "profiles: $created created/refreshed, $skipped already present"
 
 # ---------------------------------------------------------------- 3. skills
 echo
-echo "── 3/5  Materialising EvoNexus skills from the shared library"
+echo "── 3/5  Materialising Velox-Hermes-Nexus skills from the shared library"
 if [[ $DRY -eq 1 ]]; then
   echo "  [dry] python3 materialise_skills.py"
 else
@@ -183,7 +183,7 @@ fi
 # ---------------------------------------------------------------- done
 echo
 echo "════════════════════════════════════════════════"
-c_ok "Nexus installed"
+c_ok "Velox-Hermes-Nexus installed"
 echo "════════════════════════════════════════════════"
 echo
 echo "  Next:"
