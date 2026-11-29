@@ -56,6 +56,57 @@ python3 build_package.py      # reads ~/.hermes/profiles + gh-source, writes pac
 cd ../package && tar -czf ../nexus-package.tar.gz .
 ```
 
+## Agents
+
+Each profile has a one-line `description:` in `package/profiles/<name>/profile.yaml`; `helm-conductor` uses those descriptions to route work to the right agent. Start any agent directly with:
+
+```bash
+hermes --profile <agent>
+```
+
+Inside a running session, route work with `delegate_task(profile="<agent>", ...)` by default. Use Kanban only for large, multi-session or parallel work — see [Execution modes](#execution-modes).
+
+| Agent | Role |
+|---|---|
+| `apex-architect` | Architecture analysis, tradeoffs, read-only debugging |
+| `aria-hr` | HR and People Operations |
+| `atlas-project` | Project lifecycle, status, goals → tasks |
+| `bolt-executor` | Code implementation via the `claude-code` skill |
+| `canvas-designer` | UI/UX design via Stitch MCP; exports HTML/CSS for Bolt |
+| `clawdia-assistant` | Executive/ops support — agenda, email, research |
+| `compass-planner` | Planning — PRD and actionable steps |
+| `dex-data` | Data analysis, SQL, dashboards, validation |
+| `echo-analyst` | Discovery — gaps, assumptions, acceptance criteria |
+| `flow-git` | Git operations, atomic commits, rebase, history |
+| `flux-finance` | Cash flow, expenses, reports, invoicing |
+| `grid-tester` | Test strategy, TDD, e2e, flaky-test hardening |
+| `hawk-debugger` | Root-cause debugging and minimal fixes |
+| `helm-conductor` | Orchestration — mode choice, sequencing, routing |
+| `kai-personal-assistant` | Personal life, habits, routines |
+| `lens-reviewer` | Code review — spec compliance then quality |
+| `lex-legal` | Legal and compliance |
+| `lumen-learning` | Spaced repetition, quizzes, retention |
+| `mako-marketing` | Marketing activities |
+| `mentor-courses` | Course design, learning paths, study material |
+| `mirror-retro` | Retrospectives |
+| `nex-sales` | Sales and commercial work |
+| `nova-product` | Product management |
+| `oath-verifier` | Verification with fresh evidence |
+| `oracle` | Single entry point to EvoNexus / onboarding |
+| `pixel-social-media` | Social content, campaigns, strategy |
+| `prism-scientist` | Statistical analysis with CI / effect size / p-values |
+| `probe-qa` | Interactive QA in tmux, pass/fail assertions |
+| `pulse-community` | Community monitoring and engagement |
+| `quill-writer` | Technical documentation |
+| `raven-critic` | Final quality gate for plans, specs, reviews |
+| `sage-strategy` | Strategy, business analysis, decisions |
+| `scout-explorer` | Fast parallel codebase searches |
+| `scroll-docs` | External SDK/API/framework docs lookup |
+| `trail-tracer` | Evidence-driven causal investigation |
+| `vault-security` | Security audits, OWASP, secrets, remediation |
+| `zara-cs` | Customer success |
+| `zen-simplifier` | Behavior-preserving code simplification |
+
 ## Updating an existing install
 
 On each host that has a `~/velox-nexus` clone:
