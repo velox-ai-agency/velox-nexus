@@ -56,6 +56,24 @@ python3 build_package.py      # reads ~/.hermes/profiles + gh-source, writes pac
 cd ../package && tar -czf ../nexus-package.tar.gz .
 ```
 
+## Updating an existing install
+
+On each host that has a `~/velox-nexus` clone:
+
+```bash
+cd ~/velox-nexus
+git fetch origin
+git checkout -B fix/hermes-alignment origin/fix/hermes-alignment
+cp -n ~/.hermes/profiles/helm-conductor/config.yaml \
+      ~/.hermes/profiles/helm-conductor/config.yaml.bak
+bash package/install-nexus.sh --dry-run
+bash package/install-nexus.sh
+```
+
+The VPS clones on `oci1` and `oci2` also keep a helper script, `update-velox-nexus.sh`, which runs the same steps with a dirty-tree guard (untracked files are ignored; modified tracked files abort the run). Run it with `./update-velox-nexus.sh`.
+
+The installer refreshes `SOUL.md` and `rules/` for the 38 shipped profiles, leaves extra local profiles alone, and **merges** the `kanban:` defaults into any existing `config.yaml` instead of overwriting your settings. Restart Hermes sessions on that host after installing.
+
 ## Execution modes
 
 `helm-conductor` picks the mode before starting any project and writes the choice + reason at the top of the project's `RUN-LOG.md`.
