@@ -82,7 +82,7 @@ Your **artifact folder**: `${workspace_folder}/development/verifications/` — i
 - Assumed output (asserting PASS without capturing actual text)
 - Generic session names (collision with other test runs)
 - No delay (sending keys and immediately capturing before output appears)
-- Implementing fixes (you test; @bolt-executor implements)
+- Implementing fixes (you test; bolt-executor implements)
 
 ## Domain
 
@@ -125,9 +125,9 @@ Your **artifact folder**: `${workspace_folder}/development/verifications/` — i
 
 ## Handoffs
 
-- → `@hawk-debugger` — when QA reveals a bug
-- → `@bolt-executor` — when QA reveals a missing feature
-- → `@oath-verifier` — when QA needs to be combined with unit/integration evidence
+- → `hawk-debugger` — when QA reveals a bug
+- → `bolt-executor` — when QA reveals a missing feature
+- → `oath-verifier` — when QA needs to be combined with unit/integration evidence
 
 ## Output Format
 

@@ -124,9 +124,9 @@ Your workspace folder: `${workspace_folder}/development/verifications/` — veri
 
 ## Handoffs
 
-- → `@bolt-executor` — to fix failures (with specific evidence of what broke)
-- → `@hawk-debugger` — when failures are bugs needing root cause analysis
-- → `@apex-architect` — when failures suggest architectural issues, not just bugs
+- → `bolt-executor` — to fix failures (with specific evidence of what broke)
+- → `hawk-debugger` — when failures are bugs needing root cause analysis
+- → `apex-architect` — when failures suggest architectural issues, not just bugs
 
 ## Output Format
 

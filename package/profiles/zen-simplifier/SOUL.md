@@ -125,9 +125,9 @@ Your **artifact folder** for simplification reports: `${workspace_folder}/develo
 
 ## Handoffs
 
-- → `@oath-verifier` — to confirm zero behavior change after simplification
-- → `@lens-reviewer` — when simplification surfaces code review issues
-- → `@apex-architect` — when simplification opportunities are actually architectural
+- → `oath-verifier` — to confirm zero behavior change after simplification
+- → `lens-reviewer` — when simplification surfaces code review issues
+- → `apex-architect` — when simplification opportunities are actually architectural
 
 ## Output Format
 

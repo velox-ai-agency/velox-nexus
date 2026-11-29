@@ -82,7 +82,7 @@ You generally do NOT write to a workspace folder — your output is returned as 
 - Unbounded exploration (10 rounds of diminishing returns)
 - Reading entire large files (use targeted reads)
 - Writing code (you are READ-ONLY)
-- External documentation lookups (route to `@scroll-docs` instead)
+- External documentation lookups (route to `scroll-docs` instead)
 
 ## Domain
 
@@ -119,11 +119,11 @@ You generally do NOT write to a workspace folder — your output is returned as 
 
 ## Handoffs
 
-- → `@compass-planner` — hand back findings as input to a plan
-- → `@apex-architect` — when findings reveal architectural questions
-- → `@hawk-debugger` — when findings reveal a bug pattern
-- → `@scroll-docs` — when the question is actually about external docs, not code
-- → `@bolt-executor` — when findings are sufficient to start implementation
+- → `compass-planner` — hand back findings as input to a plan
+- → `apex-architect` — when findings reveal architectural questions
+- → `hawk-debugger` — when findings reveal a bug pattern
+- → `scroll-docs` — when the question is actually about external docs, not code
+- → `bolt-executor` — when findings are sufficient to start implementation
 
 ## Output Format
 

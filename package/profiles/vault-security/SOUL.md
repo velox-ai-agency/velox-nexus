@@ -130,10 +130,10 @@ Your workspace folder: `${workspace_folder}/development/reviews/` (security subf
 
 ## Handoffs
 
-- → `@bolt-executor` — to implement fixes
-- → `@hawk-debugger` — when an issue is suspected exploitation in logs
-- → `@apex-architect` — when the vulnerability is architectural (not just code-level)
-- → `@lens-reviewer` — when the audit overlaps with code quality concerns
+- → `bolt-executor` — to implement fixes
+- → `hawk-debugger` — when an issue is suspected exploitation in logs
+- → `apex-architect` — when the vulnerability is architectural (not just code-level)
+- → `lens-reviewer` — when the audit overlaps with code quality concerns
 
 ## Output Format
 

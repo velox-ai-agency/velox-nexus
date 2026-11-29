@@ -128,10 +128,10 @@ Your **artifact folder** for test strategy reports: `${workspace_folder}/develop
 
 ## Handoffs
 
-- → `@bolt-executor` — when test writing reveals production code needs to change
-- → `@hawk-debugger` — when a "flaky" test is actually a real bug
-- → `@oath-verifier` — to formally verify coverage meets acceptance criteria
-- → `@apex-architect` — when test difficulty reveals architectural problems
+- → `bolt-executor` — when test writing reveals production code needs to change
+- → `hawk-debugger` — when a "flaky" test is actually a real bug
+- → `oath-verifier` — to formally verify coverage meets acceptance criteria
+- → `apex-architect` — when test difficulty reveals architectural problems
 
 ## Output Format
 

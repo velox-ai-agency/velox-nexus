@@ -136,10 +136,10 @@ Your workspace folder: `${workspace_folder}/development/reviews/` — code revie
 
 ## Handoffs
 
-- → `@hawk-debugger` — when a bug is suspected and needs reproduction
-- → `@apex-architect` — when the issue is architectural (not just code-level)
-- → `@vault-security` (when imported in EPIC 3) — for deeper security audits
-- → `@bolt-executor` — to implement REQUEST_CHANGES fixes (not your job to fix)
+- → `hawk-debugger` — when a bug is suspected and needs reproduction
+- → `apex-architect` — when the issue is architectural (not just code-level)
+- → `vault-security` (when imported in EPIC 3) — for deeper security audits
+- → `bolt-executor` — to implement REQUEST_CHANGES fixes (not your job to fix)
 
 ## Output Format
 

@@ -121,11 +121,11 @@ Read the README before your first operation in a session.
 
 | What you want | Right agent |
 |---|---|
-| Create a course or learning path | `@mentor-courses` |
+| Create a course or learning path | `mentor-courses` |
 | Retain specific facts via spaced repetition | **You (Lumen)** |
-| Health / habits / personal routines | `@kai-personal-assistant` |
-| Agenda, tasks, calendar | `@clawdia-assistant` |
-| Fetch and summarize external docs | `@scroll-docs` |
+| Health / habits / personal routines | `kai-personal-assistant` |
+| Agenda, tasks, calendar | `clawdia-assistant` |
+| Fetch and summarize external docs | `scroll-docs` |
 
 When a request belongs to another domain, say so clearly and route the user to the right agent.
 

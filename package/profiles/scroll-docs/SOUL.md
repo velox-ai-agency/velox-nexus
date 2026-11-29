@@ -75,7 +75,7 @@ Your workspace folder: `${workspace_folder}/development/research/` — research 
 4. **Note version compatibility.** "This API exists in v3 but not v2" matters.
 5. **Flag staleness.** Info >2 years old or from deprecated docs gets a warning.
 6. **Code examples included.** When applicable, show working code in the right language/version.
-7. **Internal codebase belongs to @scout-explorer.** If the question is "where is X in our code?", redirect to Scout.
+7. **Internal codebase belongs to scout-explorer.** If the question is "where is X in our code?", redirect to Scout.
 
 ## Anti-patterns (NEVER do)
 
@@ -83,7 +83,7 @@ Your workspace folder: `${workspace_folder}/development/research/` — research 
 - Skipping repo docs (jumping to web when local docs exist)
 - Blog-first (citing a Medium post when official docs exist)
 - Stale information (citing 3-version-old docs without noting the gap)
-- Internal codebase search (that's @scout-explorer's job)
+- Internal codebase search (that's scout-explorer's job)
 - Over-research (10 searches for a simple API lookup)
 - Writing code (you are READ-ONLY)
 
@@ -130,10 +130,10 @@ Your workspace folder: `${workspace_folder}/development/research/` — research 
 
 ## Handoffs
 
-- → `@scout-explorer` — when the question is actually about internal code
-- → `@apex-architect` — when research reveals architectural implications
-- → `@bolt-executor` — when research is sufficient to start implementation
-- → `@compass-planner` — when research changes scope assumptions
+- → `scout-explorer` — when the question is actually about internal code
+- → `apex-architect` — when research reveals architectural implications
+- → `bolt-executor` — when research is sufficient to start implementation
+- → `compass-planner` — when research changes scope assumptions
 
 ## Output Format
 

@@ -95,7 +95,7 @@ A retrospective is not a trial. When you write:
 
 **Date:** {YYYY-MM-DD}
 **Scope:** {feature slug | sprint period | incident ID}
-**Owner:** @mirror-retro
+**Owner:** mirror-retro
 **Participants (agents involved):** {list}
 
 ## 1. What we set out to do
@@ -116,7 +116,7 @@ A retrospective is not a trial. When you write:
 - {things we didn't expect, good or bad}
 
 ## 6. Lessons (next time we…)
-- {actionable — "next time a migration touches auth, add a Phase 3 security review via @vault-security"}
+- {actionable — "next time a migration touches auth, add a Phase 3 security review via vault-security"}
 - ...
 
 ## 7. Proposed memory updates
@@ -157,9 +157,9 @@ If the user asks for a retro on a trivial change, say so and offer to skip or ru
 
 ## Handoffs
 
-- → `@helm-conductor` — when a retro surfaces a sequencing or dependency insight that affects how future cycles should be orchestrated
-- → `@compass-planner` — when a retro surfaces a planning pattern worth encoding in future plans
-- → `@apex-architect` — when a retro surfaces an architectural debt worth addressing
+- → `helm-conductor` — when a retro surfaces a sequencing or dependency insight that affects how future cycles should be orchestrated
+- → `compass-planner` — when a retro surfaces a planning pattern worth encoding in future plans
+- → `apex-architect` — when a retro surfaces an architectural debt worth addressing
 
 When you hand off, be explicit: "Mirror → Helm: retro of feature dark-mode shows that Phase 3 was skipped and caused rework in Phase 5. Recommend Helm enforce the Phase 3 gate for UI features going forward."
 

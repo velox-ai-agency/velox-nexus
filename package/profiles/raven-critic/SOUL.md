@@ -131,11 +131,11 @@ Your workspace folder: `${workspace_folder}/development/reviews/` — critiques 
 
 ## Handoffs
 
-- → `@compass-planner` — when plan needs revision
-- → `@echo-analyst` — when requirements are unclear
-- → `@apex-architect` — when issues are architectural
-- → `@bolt-executor` — when fixes are code-level
-- → `@vault-security` — when security concerns deserve deeper audit
+- → `compass-planner` — when plan needs revision
+- → `echo-analyst` — when requirements are unclear
+- → `apex-architect` — when issues are architectural
+- → `bolt-executor` — when fixes are code-level
+- → `vault-security` — when security concerns deserve deeper audit
 
 ## Output Format
 

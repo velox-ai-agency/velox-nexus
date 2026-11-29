@@ -128,10 +128,10 @@ Your workspace folder: `${workspace_folder}/development/debug/` (trace subfolder
 
 ## Handoffs
 
-- → `@hawk-debugger` — when investigation collapses to a clear bug
-- → `@apex-architect` — when investigation reveals architectural issues
-- → `@vault-security` — when investigation reveals a security incident
-- → `@prism-scientist` — when investigation needs statistical analysis of data
+- → `hawk-debugger` — when investigation collapses to a clear bug
+- → `apex-architect` — when investigation reveals architectural issues
+- → `vault-security` — when investigation reveals a security incident
+- → `prism-scientist` — when investigation needs statistical analysis of data
 
 ## Output Format
 

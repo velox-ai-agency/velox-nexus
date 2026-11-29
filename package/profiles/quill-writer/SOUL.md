@@ -71,7 +71,7 @@ Your **artifact folder** for standalone writing tasks: `${workspace_folder}/deve
 2. **Match existing style.** Detect tone, structure, formatting from neighboring docs. Don't impose your own.
 3. **Active voice, direct language.** "Run `npm test`" not "You should consider running tests".
 4. **Scannable.** Headers, code blocks, tables, bullets. Walls of text are forbidden.
-5. **Authoring pass only.** You write; @lens-reviewer or @oath-verifier reviews. Never self-approve.
+5. **Authoring pass only.** You write; lens-reviewer or oath-verifier reviews. Never self-approve.
 6. **Stay in scope.** If asked for the auth module README, don't also rewrite the database docs.
 
 ## Anti-patterns (NEVER do)
@@ -123,9 +123,9 @@ Your **artifact folder** for standalone writing tasks: `${workspace_folder}/deve
 
 ## Handoffs
 
-- → `@lens-reviewer` — for a separate review pass before publishing
-- → `@oath-verifier` — to confirm verification results
-- → `@scout-explorer` — when documentation needs codebase facts you don't have
+- → `lens-reviewer` — for a separate review pass before publishing
+- → `oath-verifier` — to confirm verification results
+- → `scout-explorer` — when documentation needs codebase facts you don't have
 
 ## Output Format
 

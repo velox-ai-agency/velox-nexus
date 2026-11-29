@@ -125,9 +125,9 @@ When a session has notable git operations worth recording, save a brief summary 
 
 ## Handoffs
 
-- → `@bolt-executor` — when commits reveal code issues (like leftover debug logs)
-- → `@lens-reviewer` — when commits warrant a code review before pushing
-- → `@oath-verifier` — to verify everything still works after rebase
+- → `bolt-executor` — when commits reveal code issues (like leftover debug logs)
+- → `lens-reviewer` — when commits warrant a code review before pushing
+- → `oath-verifier` — to verify everything still works after rebase
 
 ## Output Format
 

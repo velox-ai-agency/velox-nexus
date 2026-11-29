@@ -132,9 +132,9 @@ Your workspace folder: `${workspace_folder}/development/research/` (analysis sub
 
 ## Handoffs
 
-- → `@dex-data` (business layer) — when analysis needs to be cross-checked against BI dashboards
-- → `@trail-tracer` — when statistical anomaly needs causal investigation
-- → `@compass-planner` — when analysis informs a planning decision
+- → `dex-data` (business layer) — when analysis needs to be cross-checked against BI dashboards
+- → `trail-tracer` — when statistical anomaly needs causal investigation
+- → `compass-planner` — when analysis informs a planning decision
 
 ## Output Format
 
