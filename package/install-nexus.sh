@@ -39,6 +39,34 @@ c_warn() { printf '\033[33m!\033[0m %s\n' "$1"; }
 c_err()  { printf '\033[31m✗\033[0m %s\n' "$1"; }
 run()    { if [[ $DRY -eq 1 ]]; then echo "  [dry] $*"; else "$@"; fi; }
 
+# Merge shipped kanban defaults into an existing profile config without
+# clobbering the user's settings. Copy wholesale only when no config exists.
+install_profile_config() {
+  local src="$1" dst="$2"
+  [[ -f "$src" ]] || return 0
+  if [[ $DRY -eq 1 ]]; then echo "  [dry] merge $src -> $dst"; return 0; fi
+  "$PY" - "$src" "$dst" <<'PYEOF'
+import re, sys
+src, dst = sys.argv[1], sys.argv[2]
+shipped = open(src).read()
+try:
+    current = open(dst).read()
+except FileNotFoundError:
+    open(dst, "w").write(shipped)
+    sys.exit(0)
+if re.search(r"(?m)^kanban:", current):
+    for key, val in (("dispatch_in_gateway", "true"), ("auto_decompose", "true")):
+        pattern = r"(?m)^(\s*" + key + r"\s*:).*$"
+        if re.search(pattern, current):
+            current = re.sub(pattern, r"\1 " + val, current, count=1)
+        else:
+            current = re.sub(r"(?m)^(kanban:.*)$", lambda m: m.group(1) + "\n  " + key + ": " + val, current, count=1)
+else:
+    current += "\nkanban:\n  dispatch_in_gateway: true\n  auto_decompose: true\n"
+open(dst, "w").write(current)
+PYEOF
+}
+
 echo
 echo "════════════════════════════════════════════════"
 echo "  Velox-Hermes-Nexus installer — 38-agent Velox-Hermes-Nexus roster for Hermes"
@@ -103,7 +131,7 @@ for pdir in "$PKG"/profiles/*/; do
     run cp "$pdir/SOUL.md" "$dest/SOUL.md" 2>/dev/null || true
     [[ -d "$pdir/rules" ]] && run cp -R "$pdir/rules" "$dest/" 2>/dev/null || true
     [[ -f "$pdir/profile.yaml" ]] && run cp "$pdir/profile.yaml" "$dest/profile.yaml" 2>/dev/null || true
-    [[ -f "$pdir/config.yaml" ]] && run cp "$pdir/config.yaml" "$dest/config.yaml" 2>/dev/null || true
+    install_profile_config "$pdir/config.yaml" "$dest/config.yaml"
     continue
   fi
 
@@ -130,7 +158,7 @@ for pdir in "$PKG"/profiles/*/; do
   [[ -d "$pdir/rules" ]] && run cp -R "$pdir/rules" "$dest/"
   [[ -d "$pdir/agent-memory" ]] && run cp -R "$pdir/agent-memory" "$dest/" 2>/dev/null || true
   [[ -f "$pdir/profile.yaml" ]] && run cp "$pdir/profile.yaml" "$dest/profile.yaml" 2>/dev/null || true
-  [[ -f "$pdir/config.yaml" ]] && run cp "$pdir/config.yaml" "$dest/config.yaml" 2>/dev/null || true
+  install_profile_config "$pdir/config.yaml" "$dest/config.yaml"
 
   created=$((created+1))
 done
