@@ -210,11 +210,11 @@ echo
 echo "── 5/5  Kanban board"
 if [[ -n "$HERMES_BIN" ]]; then
   if [[ $DRY -eq 1 ]]; then
-    echo "  [dry] hermes kanban create evonexus"
+    echo "  [dry] hermes kanban create velox-nexus"
   else
-    "$HERMES_BIN" kanban create evonexus --name "EvoNexus Work" >/dev/null 2>&1 \
-      && c_ok "board 'evonexus' ready" \
-      || c_info "board 'evonexus' already exists"
+    "$HERMES_BIN" kanban create velox-nexus --name "Velox-Nexus Work" >/dev/null 2>&1 \
+      && c_ok "board 'velox-nexus' ready" \
+      || c_info "board 'velox-nexus' already exists"
   fi
 else
   c_info "skipped (no hermes CLI)"
