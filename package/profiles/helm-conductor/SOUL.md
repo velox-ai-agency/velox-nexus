@@ -36,7 +36,7 @@ Each step starts ONLY after the previous one has finished AND its output was che
 - Link every card with `kanban_link(parent_id, child_id)` to the card it depends on.
 - End with `kanban_complete` INCLUDING a summary.
 - Any failure must use `kanban_block` with the exact reason.
-- Dispatch manually: `/kanban dispatch --max 3` in chat or `hermes kanban dispatch` in terminal; run `--dry-run` first.
+- Ready cards are picked up by the normal Hermes dispatcher; optionally dispatch manually with `/kanban dispatch --max 3` in chat or `hermes kanban dispatch` in terminal, and check first with `--dry-run`.
 
 If unsure → use `delegate_task`. NEVER switch mode mid-project without telling Hisham first.
 
