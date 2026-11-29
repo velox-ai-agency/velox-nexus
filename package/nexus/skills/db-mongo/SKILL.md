@@ -54,37 +54,37 @@ All commands output a single JSON line on stdout (safe to pipe).
 
 ### List configured connections
 ```bash
-python3 .claude/skills/db-mongo/scripts/db_client.py accounts
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py accounts
 ```
 
 ### Health-check a connection (MongoDB ping)
 ```bash
-python3 .claude/skills/db-mongo/scripts/db_client.py test orders-dev
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py test orders-dev
 ```
 
 ### Find documents
 ```bash
 # All (up to MAX_ROWS)
-python3 .claude/skills/db-mongo/scripts/db_client.py find orders-dev customers
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py find orders-dev customers
 
 # With filter (JSON)
-python3 .claude/skills/db-mongo/scripts/db_client.py find orders-dev customers \
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py find orders-dev customers \
   '{"status": "active"}' 20
 ```
 
 ### Aggregation pipeline
 ```bash
-python3 .claude/skills/db-mongo/scripts/db_client.py aggregate orders-dev orders \
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py aggregate orders-dev orders \
   '[{"$match": {"status": "paid"}}, {"$group": {"_id": "$product", "total": {"$sum": "$amount"}}}]'
 ```
 
 ### Explore database
 ```bash
 # List collections
-python3 .claude/skills/db-mongo/scripts/db_client.py collections orders-dev
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py collections orders-dev
 
 # DB stats (size, object count, index size)
-python3 .claude/skills/db-mongo/scripts/db_client.py stats orders-dev
+python3 ~/.hermes/nexus/skills/db-mongo/scripts/db_client.py stats orders-dev
 ```
 
 ## Output shape

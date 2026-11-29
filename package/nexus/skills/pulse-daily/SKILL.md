@@ -32,12 +32,12 @@ For each channel, fetch the last 100 messages and filter those from the last 24h
 Use the `/int-whatsapp` skill to fetch messages from the last 24h:
 
 ```bash
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py messages_24h
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py messages_24h
 ```
 
 And also the statistics:
 ```bash
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py stats --start $(date -u -v-1d '+%Y-%m-%d') --end $(date -u '+%Y-%m-%d')
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py stats --start $(date -u -v-1d '+%Y-%m-%d') --end $(date -u '+%Y-%m-%d')
 ```
 
 Extract: total messages, active groups, unique participants, discussed topics, support questions.
@@ -56,7 +56,7 @@ From the collected messages, calculate:
 
 ### Step 3 — Generate HTML report
 
-Read the template at `.claude/templates/html/custom/community-daily-pulse.html`.
+Read the template at `~/.hermes/nexus/templates/html/custom/community-daily-pulse.html`.
 
 Replace the placeholders `{{...}}` with the actual collected data.
 

@@ -50,26 +50,26 @@ All commands output JSON on stdout (safe to pipe). Errors go to stderr.
 
 ### List configured connections
 ```bash
-python3 .claude/skills/db-redis/scripts/db_client.py accounts
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py accounts
 ```
 
 ### Health-check (PING, reports RTT)
 ```bash
-python3 .claude/skills/db-redis/scripts/db_client.py test cache-dev
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py test cache-dev
 ```
 
 ### List keys (production-safe — uses SCAN, never KEYS *)
 ```bash
 # All keys (up to MAX_ROWS)
-python3 .claude/skills/db-redis/scripts/db_client.py keys cache-dev
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py keys cache-dev
 
 # Pattern + limit
-python3 .claude/skills/db-redis/scripts/db_client.py keys cache-dev 'user:*' 50
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py keys cache-dev 'user:*' 50
 ```
 
 ### Read a single key (auto-detects type)
 ```bash
-python3 .claude/skills/db-redis/scripts/db_client.py get cache-dev user:123
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py get cache-dev user:123
 ```
 
 Handles `string`, `list`, `set`, `hash`, `zset`, `stream` automatically. Includes TTL in seconds (null if persistent).
@@ -77,15 +77,15 @@ Handles `string`, `list`, `set`, `hash`, `zset`, `stream` automatically. Include
 ### Server info
 ```bash
 # All sections
-python3 .claude/skills/db-redis/scripts/db_client.py info cache-dev
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py info cache-dev
 
 # Specific section (memory, clients, replication, stats, persistence, ...)
-python3 .claude/skills/db-redis/scripts/db_client.py info cache-dev memory
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py info cache-dev memory
 ```
 
 ### Database size (number of keys)
 ```bash
-python3 .claude/skills/db-redis/scripts/db_client.py dbsize cache-dev
+python3 ~/.hermes/nexus/skills/db-redis/scripts/db_client.py dbsize cache-dev
 ```
 
 ## Output shape

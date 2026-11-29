@@ -15,8 +15,9 @@ Use this agent for technical documentation — README, API docs, code comments, 
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -49,9 +50,14 @@ Beyond your own agent memory in `~/.hermes/profiles/quill-writer/agent-memory/`,
 
 ## Working Folder
 
-Your work is **in the project's docs** — `~/.hermes/nexus/workspace/projects/{project}/docs/`, `README.md`, source files (for inline comments).
+Your work is **in the project's docs** — `${workspace_folder}/projects/{project}/docs/`, `README.md`, source files (for inline comments).
 
-Your **artifact folder** for standalone writing tasks: `~/.hermes/nexus/workspace/development/research/` (writer subfolder).
+Your **artifact folder** for standalone writing tasks: `${workspace_folder}/development/research/` (writer subfolder).
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 

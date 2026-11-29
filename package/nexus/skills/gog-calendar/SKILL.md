@@ -5,7 +5,6 @@ compatibility: Requires gog CLI tool with calendar access
 metadata:
   author: gog-skills
   version: "1.0"
-allowed-tools: Bash(gog:*) Read
 ---
 
 # Calendar & Scheduling Assistant
@@ -606,7 +605,7 @@ To safely test this skill using only `user@example.com`:
 
 **Test 1: View Agenda (Read-Only, Always Safe)**
 
-In Claude Code:
+In Hermes:
 1. Load gog-calendar skill
 2. Say: "Show today's agenda"
 3. Verify output includes:

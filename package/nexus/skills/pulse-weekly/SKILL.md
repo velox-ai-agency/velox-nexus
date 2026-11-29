@@ -28,9 +28,9 @@ For each channel, fetch paginated messages (100 per request) to cover 7 days.
 Use the `/int-whatsapp` skill to fetch messages and stats from the last 7 days:
 
 ```bash
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py messages_7d
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py stats --start $(date -u -v-7d '+%Y-%m-%d') --end $(date -u '+%Y-%m-%d')
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py groups --start $(date -u -v-7d '+%Y-%m-%d') --end $(date -u '+%Y-%m-%d')
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py messages_7d
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py stats --start $(date -u -v-7d '+%Y-%m-%d') --end $(date -u '+%Y-%m-%d')
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py groups --start $(date -u -v-7d '+%Y-%m-%d') --end $(date -u '+%Y-%m-%d')
 ```
 
 Include in the report as a separate "WhatsApp" section with: active groups, total messages, unique participants, topics, support questions.
@@ -77,7 +77,7 @@ If previous reports exist in `workspace/community/reports/weekly/`, compare:
 
 ### Step 7 — Generate HTML report
 
-Read the template at `.claude/templates/html/custom/community-weekly-report.html`.
+Read the template at `~/.hermes/nexus/templates/html/custom/community-weekly-report.html`.
 
 Replace the placeholders `{{...}}` with the actual data.
 

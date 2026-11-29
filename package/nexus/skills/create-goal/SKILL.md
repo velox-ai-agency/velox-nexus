@@ -102,4 +102,4 @@ Direct the user to `/goals` in the UI to see the new goal in the tree with 0% pr
 - Target changes: `PATCH /api/goals/<id>` accepts `target_value` updates.
 - Cancelling: set `status='cancelled'` to hide from active views without deleting.
 
-Related: `.claude/rules/goals.md`, `.claude/rules/heartbeats.md`, `.claude/rules/tickets.md`.
+Related: `~/.hermes/nexus/rules/goals.md`, `~/.hermes/nexus/rules/heartbeats.md`, `~/.hermes/nexus/rules/tickets.md`.

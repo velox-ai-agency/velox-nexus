@@ -61,29 +61,29 @@ All commands output a single JSON line on stdout (safe to pipe). Errors go to st
 
 ### List configured connections
 ```bash
-python3 .claude/skills/db-postgres/scripts/db_client.py accounts
+python3 ~/.hermes/nexus/skills/db-postgres/scripts/db_client.py accounts
 ```
 
 ### Health-check a connection
 ```bash
-python3 .claude/skills/db-postgres/scripts/db_client.py test msgops-dev
+python3 ~/.hermes/nexus/skills/db-postgres/scripts/db_client.py test msgops-dev
 ```
 
 ### Run a read-only query
 ```bash
-python3 .claude/skills/db-postgres/scripts/db_client.py query msgops-dev \
+python3 ~/.hermes/nexus/skills/db-postgres/scripts/db_client.py query msgops-dev \
   "SELECT count(*) FROM users WHERE created_at > now() - interval '7 days'"
 ```
 
 ### Explore schema
 ```bash
 # List all tables (public + user schemas)
-python3 .claude/skills/db-postgres/scripts/db_client.py tables msgops-dev
+python3 ~/.hermes/nexus/skills/db-postgres/scripts/db_client.py tables msgops-dev
 
 # Describe a table (columns, types, nullability, defaults)
-python3 .claude/skills/db-postgres/scripts/db_client.py describe msgops-dev users
+python3 ~/.hermes/nexus/skills/db-postgres/scripts/db_client.py describe msgops-dev users
 # Schema-qualified:
-python3 .claude/skills/db-postgres/scripts/db_client.py describe msgops-dev analytics.events
+python3 ~/.hermes/nexus/skills/db-postgres/scripts/db_client.py describe msgops-dev analytics.events
 ```
 
 ## Output shape

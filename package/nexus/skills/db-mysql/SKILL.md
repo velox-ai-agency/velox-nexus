@@ -51,29 +51,29 @@ All commands output a single JSON line on stdout (safe to pipe). Errors go to st
 
 ### List configured connections
 ```bash
-python3 .claude/skills/db-mysql/scripts/db_client.py accounts
+python3 ~/.hermes/nexus/skills/db-mysql/scripts/db_client.py accounts
 ```
 
 ### Health-check a connection
 ```bash
-python3 .claude/skills/db-mysql/scripts/db_client.py test orders-dev
+python3 ~/.hermes/nexus/skills/db-mysql/scripts/db_client.py test orders-dev
 ```
 
 ### Run a read-only query
 ```bash
-python3 .claude/skills/db-mysql/scripts/db_client.py query orders-dev \
+python3 ~/.hermes/nexus/skills/db-mysql/scripts/db_client.py query orders-dev \
   "SELECT count(*) FROM customers WHERE created_at > now() - interval 7 day"
 ```
 
 ### Explore schema
 ```bash
 # List all tables (excludes mysql/information_schema/performance_schema/sys)
-python3 .claude/skills/db-mysql/scripts/db_client.py tables orders-dev
+python3 ~/.hermes/nexus/skills/db-mysql/scripts/db_client.py tables orders-dev
 
 # Describe a table
-python3 .claude/skills/db-mysql/scripts/db_client.py describe orders-dev customers
+python3 ~/.hermes/nexus/skills/db-mysql/scripts/db_client.py describe orders-dev customers
 # Schema-qualified:
-python3 .claude/skills/db-mysql/scripts/db_client.py describe orders-dev analytics.events
+python3 ~/.hermes/nexus/skills/db-mysql/scripts/db_client.py describe orders-dev analytics.events
 ```
 
 ## Output shape

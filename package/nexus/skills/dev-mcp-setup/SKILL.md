@@ -20,7 +20,7 @@ Configure MCP (Model Context Protocol) servers for the workspace. When a new int
 
 ## EvoNexus Standard MCPs
 
-These are typically configured in `~/.claude/settings.json` or `.claude/settings.json`:
+These are typically configured in `~/.hermes/config.yaml` (or via environment variables):
 
 | MCP | Purpose | Setup |
 |---|---|---|
@@ -37,9 +37,9 @@ These are typically configured in `~/.claude/settings.json` or `.claude/settings
 ## Workflow
 
 1. **Identify** which MCP server you need to add
-2. **Check current config** — read `.claude/settings.json` (project) or `~/.claude/settings.json` (user)
+2. **Check current config** — read `~/.hermes/config.yaml` (or check environment variables)
 3. **Add the server entry** with its required env vars or auth
-4. **Restart Claude Code** to load the new MCP
+4. **Restart Hermes** to load the new MCP
 5. **Verify** by listing tools — the new MCP's tools should appear with `mcp__<server>__*` prefix
 6. **Document** the addition in `workspace/development/research/[C]mcp-setup-{server}-{date}.md`
 
@@ -62,7 +62,7 @@ These are typically configured in `~/.claude/settings.json` or `.claude/settings
 ## Diagnostics
 
 If an MCP isn't working:
-1. Check Claude Code logs for spawn errors
+1. Check Hermes logs for spawn errors
 2. Verify env vars are set
 3. Test the MCP server independently if possible
 4. Check that the MCP package is installed

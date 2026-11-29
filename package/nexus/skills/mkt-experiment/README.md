@@ -260,7 +260,7 @@ All configuration is via environment variables. See `.env.example` for the full 
 
 ## Integrating with Your AI Agents
 
-The growth engine is designed to be called by AI agents (Claude Code, GPT, etc.) as part of their workflow:
+The growth engine is designed to be called by AI agents (Hermes, GPT, etc.) as part of their workflow:
 
 ```python
 # In your agent's post-publishing hook:
@@ -301,7 +301,7 @@ growth-engine/
 ├── pacing-alert.py               # Campaign pacing monitor
 ├── requirements.txt              # Python dependencies
 ├── .env.example                  # Environment variable template
-├── SKILL.md                      # Claude Code skill definition
+├── SKILL.md                      # Hermes skill definition
 ├── README.md                     # This file
 └── data/                         # Auto-created experiment data
     └── experiments/

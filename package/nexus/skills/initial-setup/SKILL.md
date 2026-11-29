@@ -1,6 +1,6 @@
 ---
 name: initial-setup
-description: "Welcome and onboard new EvoNexus users — introduce agents, skills, routines, and the dashboard. Triggers when the user says 'get started', 'how do I use this', 'what can you do', 'help me get started', 'onboarding', 'show me around', 'what agents do I have', 'how does this work', 'first time here', or seems unfamiliar with the workspace. Also trigger when the user opens Claude Code in an EvoNexus workspace for the first time."
+description: "Welcome and onboard new EvoNexus users — introduce agents, skills, routines, and the dashboard. Triggers when the user says 'get started', 'how do I use this', 'what can you do', 'help me get started', 'onboarding', 'show me around', 'what agents do I have', 'how does this work', 'first time here', or seems unfamiliar with the workspace. Also trigger when the user opens Hermes in an EvoNexus workspace for the first time."
 ---
 
 # EvoNexus — Welcome & Onboarding
@@ -15,7 +15,7 @@ Before welcoming, ensure the `workspace/` folder tree exists. The workspace is g
 
 1. **Read `config/workspace.yaml`** to get `workspace.owner`, `workspace.company`, `workspace.language`, `workspace.timezone`, `workspace.name`. These values drive language and personalization.
 
-2. **List all installed agents** with `Glob .claude/agents/*.md`. This captures:
+2. **List all installed agents** with `Glob ~/.hermes/profiles/*.md`. This captures:
    - Business layer agents (`clawdia-assistant.md`, `flux-finance.md`, etc.)
    - Engineering layer agents (`apex-architect.md`, `bolt-executor.md`, etc.) as they get imported
    - Custom agents (`custom-*.md`) the user created
@@ -76,7 +76,7 @@ Before welcoming, ensure the `workspace/` folder tree exists. The workspace is g
 
 ### Customizations summary phase
 
-11. **Scan agent improvement notes.** For each agent, check if `.claude/agent-memory/{agent-name}/_improvements.md` exists. If yes, read the first few lines and remember them for the summary.
+11. **Scan agent improvement notes.** For each agent, check if `~/.hermes/profiles/<agent-name>/agent-memory/_improvements.md` exists. If yes, read the first few lines and remember them for the summary.
 
 12. **Scan agent memory folders** for customizations the user has saved (e.g., feedback memories, project memories). Count how many entries each agent has in its `MEMORY.md` index.
 
@@ -105,10 +105,10 @@ After bootstrap is done (or confirmed already existing), proceed to Welcome.
 Start with a warm, **dynamic** welcome that uses the counts you discovered in Step 0. Do not hardcode agent or skill numbers — read them from the filesystem so the message stays accurate as the workspace grows.
 
 Counts to compute at runtime:
-- **Agents:** `Glob .claude/agents/*.md` and count entries (exclude `custom-*.md` or report them separately)
-- **Skills:** `Glob .claude/skills/*/SKILL.md` and count entries
+- **Agents:** `Glob ~/.hermes/profiles/*.md` and count entries (exclude `custom-*.md` or report them separately)
+- **Skills:** `Glob ~/.hermes/nexus/skills/*/SKILL.md` and count entries
 - **Routines:** count entries in `config/routines.yaml` (or `ROUTINES.md` if yaml doesn't exist)
-- **Custom extensions:** count `.claude/agents/custom-*.md`, `.claude/skills/custom-*/SKILL.md`, `.claude/commands/custom-*.md`
+- **Custom extensions:** count `~/.hermes/profiles/custom-*.md`, `~/.hermes/nexus/skills/custom-*/SKILL.md`, `~/.hermes/nexus/commands/custom-*.md`
 
 Welcome text (template, translate to `workspace.language`):
 
@@ -142,7 +142,7 @@ Suggest 3 things the user can try immediately based on what's most useful:
 "Say **'good morning'** and the Ops agent will check your calendar, emails, tasks, and give you a prioritized plan for the day."
 
 ### 2. Dashboard Overview
-"Open **http://localhost:8080** to see the web dashboard — overview metrics, reports, services, and even a Claude Code terminal in the browser."
+"Open **http://localhost:8080** to see the web dashboard — overview metrics, reports, services, and even a Hermes terminal in the browser."
 
 ### 3. Run a Routine
 "Try running a routine manually:
@@ -156,7 +156,7 @@ Each routine generates an HTML report you can view in the dashboard under Report
 
 Compute skill categories **dynamically** from the filesystem:
 
-1. `Glob .claude/skills/*/SKILL.md` → list of installed skills
+1. `Glob ~/.hermes/nexus/skills/*/SKILL.md` → list of installed skills
 2. Group by prefix (the part before the first `-`): `fin-`, `social-`, `dev-`, `int-`, `mkt-`, etc.
 3. Count entries per prefix
 4. For each prefix, pull 2-3 representative examples by reading the `name:` frontmatter of the first few skills in that group
@@ -197,7 +197,7 @@ If `config/routines.yaml` is missing or empty, say so and point the user to `cre
 "Your dashboard at **http://localhost:8080** has:
 
 - **Overview** — all metrics at a glance
-- **Chat** — Claude Code terminal in the browser
+- **Chat** — Hermes terminal in the browser
 - **Reports** — HTML reports from routines
 - **Systems** — register and manage your apps
 - **Services** — start/stop scheduler, see live logs
@@ -209,18 +209,18 @@ If `config/routines.yaml` is missing or empty, say so and point the user to `cre
 
 After the welcome tour, surface what's already been tailored in this specific workspace — this turns a generic onboarding into a personalized status check. Gather:
 
-1. **Agent improvement notes** — for each agent folder in `.claude/agent-memory/`, check if `_improvements.md` exists. If yes, read the first line and list it. Example output:
+1. **Agent improvement notes** — for each agent folder in `~/.hermes/profiles/*/agent-memory/`, check if `_improvements.md` exists. If yes, read the first line and list it. Example output:
    > - **@flux** has 2 pending improvement ideas: "Add cash flow forecast chart…"
    > - **@sage** has 1 pending improvement idea: "Link OKR review to Linear cycles…"
 
-2. **Agent memory depth** — for each `.claude/agent-memory/{agent}/MEMORY.md`, count the index entries. Report agents with accumulated context:
+2. **Agent memory depth** — for each `~/.hermes/profiles/<agent>/agent-memory/MEMORY.md`, count the index entries. Report agents with accumulated context:
    > - **@clawdia** has built up 14 memories (feedback, project context, references)
    > - **@aria** has 3 memories
 
 3. **Shared knowledge base** — check `memory/index.md`. Report how many people profiles, projects, glossary entries, and trends are populated:
    > - **Shared memory:** 6 people profiles, 2 project histories, 42 glossary terms, 15 weekly trend snapshots
 
-4. **Custom agents, skills, and commands** — list anything under `.claude/agents/custom-*`, `.claude/skills/custom-*`, `.claude/commands/custom-*`. These are workspace-specific extensions the user created.
+4. **Custom agents, skills, and commands** — list anything under `~/.hermes/profiles/custom-*`, `~/.hermes/nexus/skills/custom-*`, `~/.hermes/nexus/commands/custom-*`. These are workspace-specific extensions the user created.
 
 5. **Orphaned folders** — list any directories in `workspace/` that do **not** match a declared agent working folder. These may be legacy or manual organization and deserve a heads-up:
    > - `workspace/meetings/` — managed by the sync-meetings routine (not owned by any agent, this is expected)

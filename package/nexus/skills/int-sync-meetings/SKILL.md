@@ -11,7 +11,7 @@ Complete pipeline to sync Fathom meetings and organize them in `workspace/meetin
 
 - `FATHOM_API_KEY` configured (see skill `fathom`)
 - `jq` installed
-- Script `fathom.sh` available at `.claude/skills/fathom/fathom.sh`
+- Script `fathom.sh` available at `~/.hermes/nexus/skills/fathom/fathom.sh`
 
 ## Full Workflow
 
@@ -23,7 +23,7 @@ By default, fetch only **today's** meetings:
 
 ```bash
 # Fetch today's meetings with summary and action items
-{project-root}/.claude/skills/fathom/fathom.sh meetings --after "$(date +%Y-%m-%d)" --include-summary --include-actions
+~/.hermes/nexus/skills/fathom/fathom.sh meetings --after "$(date +%Y-%m-%d)" --include-summary --include-actions
 ```
 
 If the user specifies a different period (e.g., "sync this week", "sync yesterday"), adjust `--after` and add `--before` as needed:
@@ -77,7 +77,7 @@ Determine the project based on the meeting title:
 
 Use the `default_summary.markdown_formatted` that already came in the API response (Step 1).
 
-Read the template at `.claude/templates/meeting-summary.md` and fill with the meeting data.
+Read the template at `~/.hermes/nexus/templates/meeting-summary.md` and fill with the meeting data.
 
 Save to:
 ```

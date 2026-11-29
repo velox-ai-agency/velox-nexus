@@ -90,7 +90,7 @@ Analyze recent weeks (as many as available) and identify:
 
 ### Step 5 — Generate HTML report
 
-Read the template at `.claude/templates/html/custom/trends-report.html`.
+Read the template at `~/.hermes/nexus/templates/html/custom/trends-report.html`.
 Replace the placeholders `{{...}}` with the actual data.
 
 Overall health classification:

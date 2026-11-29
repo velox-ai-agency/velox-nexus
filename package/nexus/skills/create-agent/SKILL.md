@@ -9,10 +9,10 @@ Guide the user through creating a new custom agent that extends the workspace wi
 
 ## What You're Building
 
-A custom agent is a `.md` file in `.claude/agents/` with the `custom-` prefix. It has:
+A custom agent is a `.md` file in `~/.hermes/profiles/` with the `custom-` prefix. It has:
 - A system prompt defining personality, domain, and behavior
-- A slash command in `.claude/commands/`
-- A persistent memory folder in `.claude/agent-memory/`
+- A slash command in `~/.hermes/nexus/commands/`
+- A persistent memory folder in `~/.hermes/profiles/<agent>/agent-memory/`
 - Optional skills it can use
 
 Custom agents are gitignored (the `custom-` prefix triggers this) — they're personal to your workspace.
@@ -30,7 +30,7 @@ Ask the user:
 
 ## Step 2: Generate the Agent File
 
-Create `.claude/agents/custom-{name}.md`:
+Create `~/.hermes/profiles/custom-{name}/SOUL.md`:
 
 ```markdown
 ---
@@ -58,7 +58,7 @@ Defer to `workspace.yaml` as the source of truth. Never hardcode language, owner
 
 ## Shared Knowledge Base
 
-Beyond your own agent memory in `.claude/agent-memory/custom-{name}/`, you have **read and write access** to a shared knowledge base at `memory/`. Start by reading `memory/index.md` — it catalogs everything available.
+Beyond your own agent memory in `~/.hermes/profiles/custom-{name}/agent-memory/`, you have **read and write access** to a shared knowledge base at `memory/`. Start by reading `memory/index.md` — it catalogs everything available.
 
 - `memory/index.md` — catalog of the shared knowledge base (read first)
 - `memory/people/` — profiles of team members, partners, vendors
@@ -69,7 +69,7 @@ Beyond your own agent memory in `.claude/agent-memory/custom-{name}/`, you have 
 
 **Read from `memory/` whenever:** the user mentions a person by name or nickname, uses an internal acronym, refers to a project by shorthand, or needs company context.
 
-**Write to `memory/` when:** you learn something durable and shared — either because the user asks or because the context clearly requires it. Ephemeral or agent-specific notes stay in your own `.claude/agent-memory/custom-{name}/` folder.
+**Write to `memory/` when:** you learn something durable and shared — either because the user asks or because the context clearly requires it. Ephemeral or agent-specific notes stay in your own `~/.hermes/profiles/custom-{name}/agent-memory/` folder.
 
 ## Working Folder
 
@@ -94,7 +94,7 @@ Your workspace folder: `workspace/{sector}/` — {what goes here: outputs, repor
 
 ## How You Work
 
-1. Always read your memory folder first: `.claude/agent-memory/custom-{name}/`
+1. Always read your memory folder first: `~/.hermes/profiles/custom-{name}/agent-memory/`
 2. {workflow step}
 3. {workflow step}
 4. Save learnings to your memory folder
@@ -125,17 +125,16 @@ Why: when the user navigates the filesystem, they think in terms of work areas, 
 
 ## Step 3: Generate the Slash Command
 
-Create `.claude/commands/custom-{name}.md`:
+Create `~/.hermes/nexus/commands/custom-{name}.md`:
 
 ```markdown
 ---
 description: "{short description} — custom agent"
-allowed-tools: ["Agent"]
 ---
 
 Launch the custom-{name} agent.
 
-Use the Agent tool with `subagent_type: "custom-{name}"` to handle this request. The agent has its own memory in `.claude/agent-memory/custom-{name}/` and its system prompt in `.claude/agents/custom-{name}.md`.
+Hand this request to the `custom-{name}` profile with a sequential `delegate_task` call — start only after the previous step has finished and its output has been checked. Route any code writing for custom-agent creation through the Hermes `claude-code` skill. For large, multi-session, or parallel-independent work only, use a Kanban task instead: `kanban_create(title="...", assignee=custom-{name}, body=$ARGUMENTS)`, with `kanban_link(parent_id, child_id)` for dependencies, `kanban_complete(task_id=..., summary=...)` on completion and `kanban_block(reason=<exact reason>)` on failure. The agent has its own memory in `~/.hermes/profiles/custom-{name}/agent-memory/` and its system prompt in `~/.hermes/profiles/custom-{name}/SOUL.md`.
 ```
 
 ## Step 4: Register in Dashboard (core agents only)
@@ -163,25 +162,25 @@ Without this step, the agent card in the dashboard will show a generic icon and 
 ## Step 5: Create Memory Folder
 
 ```bash
-mkdir -p .claude/agent-memory/custom-{name}
+mkdir -p ~/.hermes/profiles/custom-{name}/agent-memory
 ```
 
-The memory folder is already gitignored (`.claude/agent-memory/` is in `.gitignore`).
+The memory folder is already gitignored (`~/.hermes/profiles/<agent>/agent-memory/` is in `.gitignore`).
 
 ## Step 6: Verify
 
 Run a quick check:
 ```bash
-ls -la .claude/agents/custom-{name}.md
-ls -la .claude/commands/custom-{name}.md
-ls -d .claude/agent-memory/custom-{name}/
+ls -la ~/.hermes/profiles/custom-{name}/SOUL.md
+ls -la ~/.hermes/nexus/commands/custom-{name}.md
+ls -d ~/.hermes/profiles/custom-{name}/agent-memory/
 ```
 
 Tell the user:
 - Agent created: `custom-{name}`
-- Invoke with: `/custom-{name}` in Claude Code
+- Invoke with: `/custom-{name}` in Hermes
 - Visible in dashboard: Agents page (with "custom" badge)
-- Memory: `.claude/agent-memory/custom-{name}/`
+- Memory: `~/.hermes/profiles/custom-{name}/agent-memory/`
 - To delete: remove the 3 paths above
 
 ## Agent Naming Convention
@@ -222,7 +221,7 @@ If the user's request overlaps with a core agent, suggest using that agent inste
 
 - Custom agents (`custom-*`) are gitignored — they won't be pushed to the repo
 - Custom commands (`custom-*`) are also gitignored
-- Agent memory is always gitignored (all of `.claude/agent-memory/`)
+- Agent memory is always gitignored (all of `~/.hermes/profiles/<agent>/agent-memory/`)
 - The dashboard auto-discovers custom agents and shows them with a gray "custom" badge
 - Custom agents can use any existing skill — just list them in the system prompt
-- To create custom skills for the agent, use the skill naming convention: `.claude/skills/{prefix}-{action}/`
+- To create custom skills for the agent, use the skill naming convention: `~/.hermes/nexus/skills/{prefix}-{action}/`

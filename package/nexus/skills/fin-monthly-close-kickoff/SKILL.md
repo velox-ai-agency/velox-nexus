@@ -126,7 +126,7 @@ Badge:
 
 ## Step 8 — Generate HTML
 
-Read the template at `.claude/templates/html/custom/monthly-close.html` and replace ALL `{{PLACEHOLDER}}`.
+Read the template at `~/.hermes/nexus/templates/html/custom/monthly-close.html` and replace ALL `{{PLACEHOLDER}}`.
 
 For checklist:
 ```html

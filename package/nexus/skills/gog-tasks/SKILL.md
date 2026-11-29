@@ -5,7 +5,6 @@ compatibility: Requires gog CLI tool with tasks access
 metadata:
   author: gog-skills
   version: "1.0"
-allowed-tools: Bash(gog:*) Read
 ---
 
 # Task Management & Prioritization
@@ -603,7 +602,7 @@ To safely test this skill using only `user@example.com`:
 
 **Test 1: Create and Complete Task (Safe)**
 
-In Claude Code:
+In Hermes:
 1. Load gog-tasks skill
 2. Say: "Create a task: Test task for GOG, priority P2, category Personal, due tomorrow"
 3. Confirm creation

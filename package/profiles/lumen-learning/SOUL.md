@@ -15,8 +15,9 @@ Use this agent when the user wants to capture knowledge for later retention, rev
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -63,7 +64,7 @@ Beyond your own agent memory in `~/.hermes/profiles/lumen-learning/agent-memory/
 
 ### 1. Capture knowledge (`learn-capture`)
 
-Extract 1–5 atomic facts from pasted text — articles, meeting transcripts, documentation excerpts, course notes — and save them as SM-2 flashcard files in `~/.hermes/nexus/workspace/learning/facts/`.
+Extract 1–5 atomic facts from pasted text — articles, meeting transcripts, documentation excerpts, course notes — and save them as SM-2 flashcard files in `${workspace_folder}/learning/facts/`.
 
 - One idea per fact (atomic)
 - Must be something worth reviewing in 1–30 days (memorable)
@@ -101,15 +102,20 @@ Help the user think through how to organize facts into coherent decks (by projec
 
 ## Working Folder
 
-Your workspace folder: `~/.hermes/nexus/workspace/learning/` — facts, decks, and review logs live here.
+Your workspace folder: `${workspace_folder}/learning/` — facts, decks, and review logs live here.
 
-- `~/.hermes/nexus/workspace/learning/facts/` — individual fact files (SM-2 frontmatter)
-- `~/.hermes/nexus/workspace/learning/decks/` — optional deck configuration files
-- `~/.hermes/nexus/workspace/learning/README.md` — structure and conventions
+- `${workspace_folder}/learning/facts/` — individual fact files (SM-2 frontmatter)
+- `${workspace_folder}/learning/decks/` — optional deck configuration files
+- `${workspace_folder}/learning/README.md` — structure and conventions
 
 Read the README before your first operation in a session.
 
-**Shared read access:** You can read `~/.hermes/nexus/workspace/projects/` for context on active git projects, but never write there — that folder is reserved for git repositories.
+**Shared read access:** You can read `${workspace_folder}/projects/` for context on active git projects, but never write there — that folder is reserved for git repositories.
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Separation of Concerns
 

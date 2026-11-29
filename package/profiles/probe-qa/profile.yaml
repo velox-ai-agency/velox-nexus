@@ -1,0 +1,1 @@
+description: "Use this agent for interactive QA testing — runs services in tmux sessions, sends commands, captures output, asserts pass/fail."

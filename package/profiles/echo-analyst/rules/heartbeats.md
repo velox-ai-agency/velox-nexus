@@ -28,7 +28,7 @@ Agents that wake up on a schedule, check workspace state, and decide whether to 
 - `interval` — every N seconds (required)
 - `manual` — `POST /api/heartbeats/{id}/run` from UI
 - `new_task` — when a ticket assigned to agent becomes open
-- `mention` — `@agent-slug` in a ticket comment
+- `mention` — `@profile-slug` in a ticket comment
 - `approval_decision` — when an approval assigned to agent resolves
 
 Multiple triggers per heartbeat. Debounced 30s to prevent thrashing.

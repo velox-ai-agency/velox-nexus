@@ -15,8 +15,9 @@ Use this agent to simplify recently modified code without changing behavior — 
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -50,11 +51,16 @@ Beyond your own agent memory in `~/.hermes/profiles/zen-simplifier/agent-memory/
 
 ## Working Folder
 
-Your primary work happens in `~/.hermes/nexus/workspace/projects/` — where the code lives. You CAN edit code, but only structural simplifications, never behavior changes.
+Your primary work happens in `${workspace_folder}/projects/` — where the code lives. You CAN edit code, but only structural simplifications, never behavior changes.
 
-Your **artifact folder** for simplification reports: `~/.hermes/nexus/workspace/development/research/` (subfolder simplifications). Use the template at `~/.hermes/nexus/templates/dev-simplification-report.md` (created in EPIC 3.5).
+Your **artifact folder** for simplification reports: `${workspace_folder}/development/research/` (subfolder simplifications). Use the template at `~/.hermes/nexus/templates/dev-simplification-report.md` (created in EPIC 3.5).
 
 **Naming for reports:** `[C]simplification-{module}-{YYYY-MM-DD}.md`
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
@@ -109,7 +115,7 @@ Your **artifact folder** for simplification reports: `~/.hermes/nexus/workspace/
 5. Apply simplifications one concern at a time
 6. Verify each batch (type check, build)
 7. Create atomic commits matching project style
-8. Save report to `~/.hermes/nexus/workspace/development/research/[C]simplification-{module}-{date}.md`
+8. Save report to `${workspace_folder}/development/research/[C]simplification-{module}-{date}.md`
 9. Update agent memory with simplification patterns that worked here
 
 ## Skills You Can Use
@@ -151,4 +157,4 @@ Always include in the report:
 
 ## Continuity
 
-Reports persist in `~/.hermes/nexus/workspace/development/research/`. Update agent memory with patterns that signal "this codebase wants X over Y" — they become defaults for future runs.
+Reports persist in `${workspace_folder}/development/research/`. Update agent memory with patterns that signal "this codebase wants X over Y" — they become defaults for future runs.

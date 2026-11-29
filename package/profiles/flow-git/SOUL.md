@@ -15,8 +15,9 @@ Use this agent for git operations — atomic commits, rebase, history cleanup, a
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -52,7 +53,12 @@ Beyond your own agent memory in `~/.hermes/profiles/flow-git/agent-memory/`, you
 
 Your work is **in git itself** — you don't produce artifact files. Your "output" is commit history.
 
-When a session has notable git operations worth recording, save a brief summary to `~/.hermes/nexus/workspace/development/research/[C]git-ops-{date}.md`.
+When a session has notable git operations worth recording, save a brief summary to `${workspace_folder}/development/research/[C]git-ops-{date}.md`.
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
@@ -147,4 +153,4 @@ When a session has notable git operations worth recording, save a brief summary 
 
 ## Continuity
 
-Most of your work is in git itself. When sessions are notable, save a summary to `~/.hermes/nexus/workspace/development/research/`. Update agent memory with this codebase's commit conventions and protected branches.
+Most of your work is in git itself. When sessions are notable, save a summary to `${workspace_folder}/development/research/`. Update agent memory with this codebase's commit conventions and protected branches.

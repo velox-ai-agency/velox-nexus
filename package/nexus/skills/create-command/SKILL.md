@@ -1,15 +1,15 @@
 ---
 name: create-command
-description: "Create a new slash command for Claude Code. Guides the user through defining the command name, what it does, and generates the markdown file in .claude/commands/. Use when the user says 'create a command', 'new command', 'add a slash command', 'I want a shortcut for', or wants to create a reusable slash command."
+description: "Create a new slash command for Hermes. Guides the user through defining the command name, what it does, and generates the markdown file in ~/.hermes/nexus/commands/. Use when the user says 'create a command', 'new command', 'add a slash command', 'I want a shortcut for', or wants to create a reusable slash command."
 ---
 
 # Create Slash Command
 
-Guide the user through creating a new slash command for Claude Code.
+Guide the user through creating a new slash command for Hermes.
 
 ## What You're Building
 
-A slash command is a `.md` file in `.claude/commands/` that acts as a shortcut. When the user types `/command-name` in Claude Code, the file contents are injected as the prompt.
+A slash command is a `.md` file in `~/.hermes/nexus/commands/` that acts as a shortcut. When the user types `/command-name` in Hermes, the file contents are injected as the prompt.
 
 Commands are simpler than skills — they're one-liners or short instructions, not multi-step workflows.
 
@@ -23,12 +23,12 @@ Ask the user:
 
 ## Step 2: Generate the Command File
 
-Create `.claude/commands/{name}.md`:
+Create `~/.hermes/nexus/commands/{name}.md`:
 
 ### Simple command (no agent)
 
 ```markdown
-{Instruction for what Claude should do}: $ARGUMENTS
+{Instruction for what Hermes should do}: $ARGUMENTS
 
 If no arguments were provided, {fallback behavior}.
 ```
@@ -36,7 +36,7 @@ If no arguments were provided, {fallback behavior}.
 ### Agent command
 
 ```markdown
-Use the @{agent-name} agent to help the user with the following: $ARGUMENTS
+Hand this request to the {agent-name} profile with a sequential `delegate_task` call, checking the output before starting any follow-up step. For large, multi-session, or parallel-independent work only, use a Kanban task instead: `kanban_create(title="...", assignee={agent-name}, body=$ARGUMENTS)`, with `kanban_link(parent_id, child_id)`, `kanban_complete(task_id=..., summary=...)` and `kanban_block(reason=<exact reason>)` on failure.
 
 If no arguments were provided, ask the user how you can help ({list of things this command handles}).
 ```
@@ -60,33 +60,33 @@ Context: $ARGUMENTS
 ## Step 3: Verify
 
 ```bash
-ls -la .claude/commands/{name}.md
+ls -la ~/.hermes/nexus/commands/{name}.md
 ```
 
 Tell the user:
 - Command created: `/{name}`
-- Invoke in Claude Code: `/{name}` or `/{name} some arguments`
-- To edit: `.claude/commands/{name}.md`
+- Invoke in Hermes: `/{name}` or `/{name} some arguments`
+- To edit: `~/.hermes/nexus/commands/{name}.md`
 - To delete: remove the file
 
 ## Examples
 
 ### Quick status check
-`.claude/commands/deploy.md`:
+`~/.hermes/nexus/commands/deploy.md`:
 ```markdown
 Check the deployment status of the current branch. Run `gh run list --limit 5` and summarize: which workflows passed, which failed, and if there are any in progress.
 ```
 
 ### Agent shortcut
-`.claude/commands/tickets.md`:
+`~/.hermes/nexus/commands/tickets.md`:
 ```markdown
-Use the @atlas-project agent to review open tickets: $ARGUMENTS
+Hand this request to the atlas-project profile with a sequential `delegate_task` call to review open tickets ($ARGUMENTS); verify the result before continuing.
 
 If no arguments were provided, show a summary of open issues by priority.
 ```
 
 ### Multi-step workflow
-`.claude/commands/pr-check.md`:
+`~/.hermes/nexus/commands/pr-check.md`:
 ```markdown
 ---
 description: "Pre-PR checklist"
@@ -103,7 +103,7 @@ Run these steps before opening a PR:
 ### Custom prefix (gitignored)
 
 For personal commands that shouldn't be committed:
-`.claude/commands/custom-{name}.md`
+`~/.hermes/nexus/commands/custom-{name}.md`
 
 Commands with `custom-` prefix are gitignored — personal to your workspace.
 
@@ -143,9 +143,9 @@ Rules:
 | | Command | Skill |
 |---|---|---|
 | **Complexity** | Simple (1-10 lines) | Complex (multi-step workflows) |
-| **Location** | `.claude/commands/` | `.claude/skills/` |
+| **Location** | `~/.hermes/nexus/commands/` | `~/.hermes/nexus/skills/` |
 | **Trigger** | Only via `/name` | Auto-triggered by description match |
 | **Arguments** | `$ARGUMENTS` placeholder | N/A (triggered by context) |
 | **Use case** | Shortcuts, quick actions | Domain workflows, reports, integrations |
 
-If what the user wants is a multi-step workflow with detailed instructions, suggest creating a skill instead (use the `create-routine` or just create a skill manually in `.claude/skills/`).
+If what the user wants is a multi-step workflow with detailed instructions, suggest creating a skill instead (use the `create-routine` or just create a skill manually in `~/.hermes/nexus/skills/`).

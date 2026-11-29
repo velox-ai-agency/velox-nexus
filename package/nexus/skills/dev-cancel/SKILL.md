@@ -14,7 +14,7 @@ Derived from oh-my-claudecode (MIT, Yeachan Heo). Adapted for the EvoNexus Engin
 
 ## Do Not Use When
 - No engineering layer flow is active — just respond conversationally
-- The user is canceling a single tool call (Claude Code already handles that)
+- The user is canceling a single tool call (Hermes already handles that)
 - The user wants to pause/resume → use the workflow's own pause mechanism instead
 
 ## Goal

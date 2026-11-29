@@ -20,7 +20,7 @@ SOCIAL_INSTAGRAM_1_PAGE_TOKEN=YOUR_PAGE_TOKEN
 ## API Client
 
 ```bash
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py <command> [args]
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py <command> [args]
 ```
 
 ### Commands

@@ -34,9 +34,9 @@ For each channel, fetch paginated messages (100 per request) until covering the 
 Use the `/int-whatsapp` skill:
 
 ```bash
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py messages_30d
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py stats --start YYYY-MM-01 --end YYYY-MM-DD
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py groups --start YYYY-MM-01 --end YYYY-MM-DD
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py messages_30d
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py stats --start YYYY-MM-01 --end YYYY-MM-DD
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py groups --start YYYY-MM-01 --end YYYY-MM-DD
 ```
 
 ### Step 4 — Calculate monthly KPIs
@@ -111,7 +111,7 @@ For each week of the month:
 
 ### Step 12 — Generate HTML report
 
-Read the template at `.claude/templates/html/custom/community-monthly-report.html` and replace ALL `{{PLACEHOLDER}}`.
+Read the template at `~/.hermes/nexus/templates/html/custom/community-monthly-report.html` and replace ALL `{{PLACEHOLDER}}`.
 
 For dynamic rows, use the pattern from the other pulse skills:
 

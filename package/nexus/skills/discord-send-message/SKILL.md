@@ -68,7 +68,7 @@ When the user requests to send a Discord message:
 ### Plain Text
 ```json
 {
-  "content": "Hello from Claude Code!"
+  "content": "Hello from Hermes!"
 }
 ```
 

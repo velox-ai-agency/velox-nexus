@@ -1,17 +1,17 @@
 ---
 name: dev-deepinit
-description: Deep codebase initialization — generate hierarchical AGENTS.md / CLAUDE.md context files for a new project so engineering agents have full context from session start.
+description: Deep codebase initialization — generate hierarchical AGENTS.md / SOUL.md + rules context files for a new project so engineering agents have full context from session start.
 ---
 
 # Dev Deepinit
 
 Derived from oh-my-claudecode (MIT, Yeachan Heo). Adapted for the EvoNexus Engineering Layer.
 
-Deep codebase initialization. For a new project, generate hierarchical AGENTS.md / CLAUDE.md context files that give engineering agents full project context from session start — instead of forcing them to re-discover the codebase every session.
+Deep codebase initialization. For a new project, generate hierarchical AGENTS.md / SOUL.md + rules context files that give engineering agents full project context from session start — instead of forcing them to re-discover the codebase every session.
 
 ## Use When
 - Onboarding a new project to EvoNexus
-- Existing project lacks AGENTS.md / CLAUDE.md / project context docs
+- Existing project lacks AGENTS.md / SOUL.md / project context docs
 - After a major refactor that invalidates existing context docs
 
 ## Do Not Use When
@@ -38,23 +38,25 @@ Delegate to `@scout-explorer`:
 - Known gotchas (from comments, TODOs, recent commits)
 
 ### Phase 3 — Generation
-Create the hierarchical context:
+Create the hierarchical context using the Hermes `claude-code` skill:
 
 ```
 {project-root}/
-├── CLAUDE.md          # Top-level project context (this is what Claude reads first)
-├── AGENTS.md          # Detailed context for engineering agents
+├── AGENTS.md          # Top-level project context (this is what Hermes reads first)
+├── SOUL.md            # Agent context (persona + guidelines)
 └── docs/
     └── architecture/
         └── [C]project-overview-{date}.md
 ```
+
+Agent rules belong in `~/.hermes/nexus/rules/` (loaded into agent context).
 
 ### Phase 4 — Verification
 - `@oath-verifier` reads the new context docs and confirms they're accurate
 
 ## Output Files
 
-### CLAUDE.md (top of project)
+### AGENTS.md (top of project)
 ```markdown
 # {Project Name}
 
@@ -77,7 +79,7 @@ Create the hierarchical context:
 [detected patterns]
 ```
 
-### AGENTS.md (detailed context)
+### SOUL.md (agent context)
 ```markdown
 # Engineering Context
 

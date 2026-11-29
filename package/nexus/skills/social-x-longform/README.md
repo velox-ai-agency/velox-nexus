@@ -31,13 +31,13 @@ Full checklist with all 24 patterns and deduction weights in `SKILL.md`.
 
 ## Quick Start
 
-Drop `SKILL.md` into your Claude Code project:
+Drop `SKILL.md` into your Hermes skills directory:
 
 ```bash
-cp x-longform-post/SKILL.md your-project/.claude/skills/x-longform-post.md
+cp x-longform-post/SKILL.md ~/.hermes/nexus/skills/x-longform-post.md
 ```
 
-Then ask Claude Code:
+Then ask Hermes:
 - "Write an X article about why most companies waste money on brand awareness"
 - "Draft a thread on how I replaced my marketing team's manual reporting with AI agents"
 - "X post: contrarian take on why SEO isn't dead, it just changed"
@@ -82,7 +82,7 @@ Lead → AI Score → Route
 
 ## Requirements
 
-This is a prompt-based skill (no Python dependencies). Works with any Claude Code or AI coding agent setup.
+This is a prompt-based skill (no Python dependencies). Works with any Hermes or AI coding agent setup.
 
 ## License
 

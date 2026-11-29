@@ -5,7 +5,6 @@ compatibility: Requires gog CLI tool with email access
 metadata:
   author: gog-skills
   version: "1.0"
-allowed-tools: Bash(gog:*) Read
 ---
 
 # Email Triage & Prioritization
@@ -148,7 +147,7 @@ Output in this format:
 
 ### Step 4: Save HTML Artifact
 
-Read the template at `.claude/templates/html/custom/email-triage.html`, fill all `{{PLACEHOLDER}}` values with the data from Step 3 (email counts, priority groups, suggested actions), and save the completed HTML to `workspace/daily-logs/[C] YYYY-MM-DD-email-triage.html`.
+Read the template at `~/.hermes/nexus/templates/html/custom/email-triage.html`, fill all `{{PLACEHOLDER}}` values with the data from Step 3 (email counts, priority groups, suggested actions), and save the completed HTML to `workspace/daily-logs/[C] YYYY-MM-DD-email-triage.html`.
 
 Create the `workspace/daily-logs/` directory if it does not exist.
 
@@ -328,7 +327,7 @@ To safely test this skill using only `user@example.com`:
 gog gmail search "is:unread (to:user@example.com OR from:user@example.com)" --max 10 --json
 ```
 
-**In Claude Code**:
+**In Hermes**:
 1. Load the gog-email-triage skill
 2. Say: "Triage my inbox"
 3. Skill will fetch unread emails

@@ -14,7 +14,7 @@ End-of-day routine that consolidates everything that happened during the day: ag
 Read all available sources without narrating each step:
 
 ### 1a. Agent memory
-Read recent memory files from each agent in `.claude/agent-memory/`:
+Read recent memory files from each agent in `~/.hermes/profiles/<agent>/agent-memory/`:
 - `flux-finance/` — financial decisions of the day
 - `atlas-project/` — project updates
 - `kai-personal-assistant/` — if there is anything relevant
@@ -56,7 +56,7 @@ Do not duplicate — check if similar memory already exists before creating.
 
 ## Step 4 — Generate daily log
 
-Read the template at `.claude/templates/end-of-day-log.md` and fill with the consolidated data.
+Read the template at `~/.hermes/nexus/templates/end-of-day-log.md` and fill with the consolidated data.
 
 Save to:
 ```

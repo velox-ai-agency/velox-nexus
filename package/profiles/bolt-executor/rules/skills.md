@@ -30,6 +30,8 @@ The workspace has skills in two layers:
 
 > **Note:** `evo-*` skills (Evo Method) have been moved to the separate [EVO-METHOD](https://github.com/EvolutionAPI/EVO-METHOD) project.
 
+> **Bolt's coding delegation:** `claude-code` is Bolt's coding delegation skill — all code writing, edits, refactors and reviews run through it (Hermes `claude -p` print mode; tmux only for multi-turn). Cross-profile work defaults to sequential `delegate_task` calls to named profiles: start each step only after the previous one has finished and its output has been checked. Use Hermes Kanban only for large, multi-session, or parallel-independent work: `kanban_create(title=..., assignee=<profile-slug>, body=...)`, `kanban_link(parent_id, child_id)` for dependencies, `kanban_complete(task_id=..., summary=...)`, `kanban_block(reason=<exact reason>)` on failure, and `kanban_request_review` for review gates.
+
 ## Phase 1 skills (Heartbeats + Goals + Tickets)
 
 - **`create-heartbeat`** — create a proactive agent (9-step protocol) via interactive wizard

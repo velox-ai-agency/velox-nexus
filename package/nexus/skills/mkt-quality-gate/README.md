@@ -7,7 +7,7 @@ Most content teams publish and pray. This pipeline scores, gates, and iterates e
 ## What's Inside
 
 ### 🎯 Expert Panel (`SKILL.md`)
-Claude Code skill that auto-assembles a panel of 7-10 domain experts tailored to whatever you're scoring. Works on:
+Hermes skill that auto-assembles a panel of 7-10 domain experts tailored to whatever you're scoring. Works on:
 - Blog posts, social content, email sequences
 - Landing pages, ads, CTAs
 - Strategy docs, pitch decks, charts

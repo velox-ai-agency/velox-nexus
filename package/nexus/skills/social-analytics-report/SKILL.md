@@ -18,20 +18,20 @@ Execute the scripts for each integration and capture the results:
 
 #### YouTube (all accounts)
 ```bash
-python3 {project-root}/.claude/skills/int-youtube/scripts/youtube_client.py summary
-python3 {project-root}/.claude/skills/int-youtube/scripts/youtube_client.py recent_videos 1 10
+python3 ~/.hermes/nexus/skills/int-youtube/scripts/youtube_client.py summary
+python3 ~/.hermes/nexus/skills/int-youtube/scripts/youtube_client.py recent_videos 1 10
 ```
 
 #### Instagram (all accounts)
 ```bash
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py summary
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py recent_posts your_account 10
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py recent_posts secondary_account 10
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py summary
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py recent_posts your_account 10
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py recent_posts secondary_account 10
 ```
 
 #### LinkedIn (all accounts)
 ```bash
-python3 {project-root}/.claude/skills/int-linkedin/scripts/linkedin_client.py summary
+python3 ~/.hermes/nexus/skills/int-linkedin/scripts/linkedin_client.py summary
 ```
 
 If any platform fails or has no data, include in the report as "No data — platform not configured or API limited" without breaking the report.
@@ -84,7 +84,7 @@ Generate analysis with:
 
 ### Step 7 — Generate HTML
 
-Read template `.claude/templates/html/custom/social-analytics-report.html` and fill all `{{PLACEHOLDER}}`.
+Read template `~/.hermes/nexus/templates/html/custom/social-analytics-report.html` and fill all `{{PLACEHOLDER}}`.
 
 `{{REPORT_TYPE}}` depende da frequência:
 - Daily: "Daily"

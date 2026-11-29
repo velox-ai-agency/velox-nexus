@@ -9,12 +9,12 @@ Guide the user through creating a new custom skill that formalizes a reusable wo
 
 ## What You're Building
 
-A custom skill is a `SKILL.md` file in `.claude/skills/custom-{slug}/` with the `custom-` prefix. It has:
+A custom skill is a `SKILL.md` file in `~/.hermes/nexus/skills/custom-{slug}/` with the `custom-` prefix. It has:
 - YAML frontmatter with `name` and `description` (the description is what Claude matches against user requests)
 - A workflow Claude follows when the skill is invoked
 - Optional helper scripts or templates inside the skill folder
 
-Custom skills are gitignored (the `custom-` prefix triggers this) — they're personal to your workspace. If the user ever wants to publish the skill for others, it would need a non-`custom-` name and an entry in `.claude/rules/skills.md`; mention this only if it comes up.
+Custom skills are gitignored (the `custom-` prefix triggers this) — they're personal to your workspace. If the user ever wants to publish the skill for others, it would need a non-`custom-` name and an entry in `~/.hermes/nexus/rules/skills.md`; mention this only if it comes up.
 
 ## When to Use This Skill
 
@@ -25,7 +25,7 @@ Custom skills are gitignored (the `custom-` prefix triggers this) — they're pe
 ## When NOT to Use
 
 - The workflow is one-off and won't be repeated → don't skill it
-- A skill for this already exists → use it instead (check with `ls .claude/skills/`)
+- A skill for this already exists → use it instead (check with `ls ~/.hermes/nexus/skills/`)
 - The task needs its own agent, not just a workflow → use `create-agent`
 - The user wants a new slash command without a workflow → use `create-command`
 
@@ -43,7 +43,7 @@ If any answer is vague, push back once before writing. A skill built on fuzzy tr
 
 ## Step 2: Generate the SKILL.md
 
-Create `.claude/skills/custom-{slug}/SKILL.md`:
+Create `~/.hermes/nexus/skills/custom-{slug}/SKILL.md`:
 
 ```markdown
 ---
@@ -103,7 +103,7 @@ description: "{one-line — what it does and when to use it. Include 2-3 trigger
 If the skill needs reusable logic (Python, shell, templates), put them next to `SKILL.md`:
 
 ```
-.claude/skills/custom-{slug}/
+~/.hermes/nexus/skills/custom-{slug}/
 ├── SKILL.md
 ├── scripts/
 │   └── helper.py
@@ -111,7 +111,7 @@ If the skill needs reusable logic (Python, shell, templates), put them next to `
     └── report.md
 ```
 
-Reference them from the workflow with relative paths: `.claude/skills/custom-{slug}/scripts/helper.py`.
+Reference them from the workflow with relative paths: `~/.hermes/nexus/skills/custom-{slug}/scripts/helper.py`.
 
 Don't add scripts unless the workflow actually needs them — most skills are just the `SKILL.md`.
 
@@ -120,15 +120,15 @@ Don't add scripts unless the workflow actually needs them — most skills are ju
 Run a quick check:
 
 ```bash
-ls -la .claude/skills/custom-{slug}/SKILL.md
-head -5 .claude/skills/custom-{slug}/SKILL.md  # confirm frontmatter is valid
+ls -la ~/.hermes/nexus/skills/custom-{slug}/SKILL.md
+head -5 ~/.hermes/nexus/skills/custom-{slug}/SKILL.md  # confirm frontmatter is valid
 ```
 
 Then tell the user:
 - Skill created: `custom-{slug}`
-- Path: `.claude/skills/custom-{slug}/SKILL.md`
+- Path: `~/.hermes/nexus/skills/custom-{slug}/SKILL.md`
 - Invoke it by describing the trigger in natural language, or explicitly `/custom-{slug}` if you also want a slash command (use `create-command` for that).
-- To delete: `rm -rf .claude/skills/custom-{slug}/`
+- To delete: `rm -rf ~/.hermes/nexus/skills/custom-{slug}/`
 
 ## Skill Naming Convention
 
@@ -144,7 +144,7 @@ Rules:
 - Use lowercase, hyphen-separated names
 - Start with a verb or domain noun when it makes the purpose obvious
 - Keep slugs short (2-3 words after prefix)
-- Avoid names that collide with existing skills (check `ls .claude/skills/`)
+- Avoid names that collide with existing skills (check `ls ~/.hermes/nexus/skills/`)
 
 ## Existing Skill Prefixes (Do Not Duplicate Domain)
 
@@ -173,7 +173,7 @@ If the user's skill clearly fits one of these and they want it permanent, sugges
 - The `description` field in frontmatter is what Claude matches against — invest in it
 - Skills are stateless — they run a workflow, they don't persist memory
 - For persistent state, use an agent (with `create-agent`) or a ticket (with `create-ticket`)
-- A skill can invoke agents via the `Agent` tool and other skills via `Skill` — compose freely
+- A skill can hand work to agents via sequential `delegate_task` calls to named profiles (verify each step's output before starting the next) and invoke other skills via `Skill` — compose freely. For large, multi-session, or parallel-independent work only, use Kanban instead: `kanban_create(title=..., assignee=<profile-slug>, body=...)`, `kanban_link(parent_id, child_id)`, `kanban_complete(task_id=..., summary=...)`, and `kanban_block(reason=<exact reason>)` on failure
 - If the workflow naturally pairs with a slash command, also run `create-command` with the same slug
 
 ## Anti-patterns

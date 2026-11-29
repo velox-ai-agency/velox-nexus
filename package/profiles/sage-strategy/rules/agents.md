@@ -108,7 +108,7 @@ Work that traces back to a measurable Mission→Project→Goal→Task gets autom
 
 ### Tickets — persistent work inbox
 
-Assignable tickets with atomic checkout. When `assignee_agent=<slug>` is set, the ticket shows up in that agent's inbox. Heartbeats pull from this inbox automatically. Mentions (`@agent-slug`) in comments wake the mentioned agent. See `.claude/rules/tickets.md`.
+Assignable tickets with atomic checkout. When `assignee_agent=<slug>` is set, the ticket shows up in that agent's inbox. Heartbeats pull from this inbox automatically. Mentions (`@profile-slug`) in ticket comments are notifications only — they do not start work and are not delegations. See `.claude/rules/tickets.md`. Cross-profile orchestration uses sequential `delegate_task` by default: call named profiles one at a time, and start each step only after the previous one has finished and its output has been checked. Reserve Hermes Kanban for large, multi-session, or parallel-independent work only: `kanban_create(title=..., assignee=<profile-slug>, body=...)` opens a card, `kanban_link(parent_id, child_id)` records dependencies, `kanban_complete(task_id=..., summary=...)` closes a finished card, `kanban_block(reason=<exact reason>)` records a failure, and `kanban_request_review` marks review gates.
 
 **Which agents benefit most:**
 - **Heartbeats**: atlas, flux, zara, pulse, pixel, mako, nex, aria, lex — anyone who monitors a state

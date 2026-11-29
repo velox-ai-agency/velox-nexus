@@ -146,39 +146,19 @@ $env:AI_IMG_CREATOR_CF_ACCOUNT_ID    # Windows PowerShell
 
 Copy the `ai-image-creator/` folder to your project:
 ```bash
-cp -r /path/to/ai-image-creator .claude/skills/
+cp -r /path/to/ai-image-creator ~/.hermes/nexus/skills/
 ```
 
-Add permission to `.claude/settings.local.json`:
-```json
-{
-  "permissions": {
-    "allow": [
-      "Skill(ai-image-creator)",
-      "Bash(uv run:*)"
-    ]
-  }
-}
-```
+Hermes skills inherit the parent toolset — no extra permission config is needed. Configure API keys in `~/.hermes/config.yaml` or via environment variables.
 
 ### Global Installation
 
 Place in your home directory:
 ```bash
-cp -r /path/to/ai-image-creator ~/.claude/skills/
+cp -r /path/to/ai-image-creator ~/.hermes/nexus/skills/
 ```
 
-Add permission to `~/.claude/settings.json`:
-```json
-{
-  "permissions": {
-    "allow": [
-      "Skill(ai-image-creator)",
-      "Bash(uv run:*)"
-    ]
-  }
-}
-```
+Hermes skills inherit the parent toolset — no extra permission config is needed. Configure API keys in `~/.hermes/config.yaml` or via environment variables.
 
 ---
 

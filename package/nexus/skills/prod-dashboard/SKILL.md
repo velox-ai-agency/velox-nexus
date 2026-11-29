@@ -75,7 +75,7 @@ Criteria:
 
 ## Step 3 — Generate dashboard HTML
 
-Read the template at `.claude/templates/html/custom/dashboard-consolidation.html` and replace ALL `{{PLACEHOLDER}}` with the collected data.
+Read the template at `~/.hermes/nexus/templates/html/custom/dashboard-consolidation.html` and replace ALL `{{PLACEHOLDER}}` with the collected data.
 
 For dynamic rows (marked with `<!-- TEMPLATE -->`), generate the correct HTML:
 
@@ -106,7 +106,7 @@ For dynamic rows (marked with `<!-- TEMPLATE -->`), generate the correct HTML:
 ```html
 <tr>
   <td>Routine Name</td>
-  <td>@agent</td>
+  <td>{agent}</td>
   <td>DD/MM HH:MM</td>
   <td>XXs</td>
   <td><span class="rotina-rate high/medium/low">XX%</span></td>

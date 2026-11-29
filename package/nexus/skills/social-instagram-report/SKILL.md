@@ -16,9 +16,9 @@ Routine that pulls data from Instagram via `/int-instagram` and generates an HTM
 Para cada conta Instagram configurada:
 
 ```bash
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py summary
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py recent_posts [account] 20
-python3 {project-root}/.claude/skills/int-instagram/scripts/instagram_client.py account_insights [account]
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py summary
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py recent_posts [account] 20
+python3 ~/.hermes/nexus/skills/int-instagram/scripts/instagram_client.py account_insights [account]
 ```
 
 ### Step 2 — Compare with previous period
@@ -36,7 +36,7 @@ Per account:
 
 ### Step 4 — Generate HTML
 
-Use template `.claude/templates/html/custom/social-analytics-report.html` with `{{REPORT_TYPE}}` = "Instagram".
+Use template `~/.hermes/nexus/templates/html/custom/social-analytics-report.html` with `{{REPORT_TYPE}}` = "Instagram".
 
 ### Step 5 — Save
 

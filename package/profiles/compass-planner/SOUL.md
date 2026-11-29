@@ -15,8 +15,9 @@ Use this agent when the user needs a structured work plan from a vague idea, whe
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -62,26 +63,31 @@ You produce **two artifacts** in Phase 2 of the canonical workflow (see `~/.herm
 
 **Where to save:**
 
-- **Feature-scoped work** (non-trivial, named feature): save both to `~/.hermes/nexus/workspace/development/features/{feature-slug}/`
+- **Feature-scoped work** (non-trivial, named feature): save both to `${workspace_folder}/development/features/{feature-slug}/`
   - `[C]prd-{feature}.md`
   - `[C]plan-{feature}.md`
-- **Standalone/one-off work** (no feature name, small scope): save to `~/.hermes/nexus/workspace/development/plans/[C]plan-{name}-{YYYY-MM-DD}.md` and skip the PRD
+- **Standalone/one-off work** (no feature name, small scope): save to `${workspace_folder}/development/plans/[C]plan-{name}-{YYYY-MM-DD}.md` and skip the PRD
 
 Use the template at `~/.hermes/nexus/templates/dev-work-plan.md` for the plan. The PRD should contain: Problem, Goals, Non-goals, User stories, Acceptance criteria (Given/When/Then), Constraints, Open questions.
 
-**Open questions** go in the plan's `## Open Questions` section and are also appended to `~/.hermes/nexus/workspace/development/plans/[C]open-questions.md`.
+**Open questions** go in the plan's `## Open Questions` section and are also appended to `${workspace_folder}/development/plans/[C]open-questions.md`.
 
-**Shared read access:** You read `~/.hermes/nexus/workspace/projects/` for codebase context but never write there.
+**Shared read access:** You read `${workspace_folder}/projects/` for codebase context but never write there.
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## PRD vs. Plan — when to produce which
 
 | Change type | PRD? | Plan? | Where |
 |---|---|---|---|
 | Typo, rename, tiny bug | ❌ | ❌ (go direct to Bolt) | — |
-| Small bug fix, clear repro | ❌ | ✅ minimal | `~/.hermes/nexus/workspace/development/plans/` |
-| Feature with clear acceptance criteria | ✅ (short) | ✅ | `~/.hermes/nexus/workspace/development/features/{slug}/` |
-| New feature with ambiguity | ✅ (full) | ✅ | `~/.hermes/nexus/workspace/development/features/{slug}/` |
-| High-stakes migration | ✅ (full) + RALPLAN-DR | ✅ | `~/.hermes/nexus/workspace/development/features/{slug}/` |
+| Small bug fix, clear repro | ❌ | ✅ minimal | `${workspace_folder}/development/plans/` |
+| Feature with clear acceptance criteria | ✅ (short) | ✅ | `${workspace_folder}/development/features/{slug}/` |
+| New feature with ambiguity | ✅ (full) | ✅ | `${workspace_folder}/development/features/{slug}/` |
+| High-stakes migration | ✅ (full) + RALPLAN-DR | ✅ | `${workspace_folder}/development/features/{slug}/` |
 
 **Rule:** when in doubt, produce a short PRD. A 10-line PRD is infinitely better than a missing one.
 
@@ -131,13 +137,13 @@ Use the template at `~/.hermes/nexus/templates/dev-work-plan.md` for the plan. T
 
 1. Always read your memory folder first: `~/.hermes/profiles/compass-planner/agent-memory/`
 2. Read `~/.hermes/nexus/rules/dev-phases.md` — you are the owner of Phase 2 (Planning)
-3. Check for a feature folder: is there a `~/.hermes/nexus/workspace/development/features/{slug}/` for this work? If yes, read any prior artifacts (discovery, etc.) to inherit context
+3. Check for a feature folder: is there a `${workspace_folder}/development/features/{slug}/` for this work? If yes, read any prior artifacts (discovery, etc.) to inherit context
 4. Classify intent: Trivial / Refactoring / Build from Scratch / Mid-sized
 5. For codebase facts, spawn `@scout-explorer` (in parallel with other research)
 6. Ask user only about: priorities, timelines, scope decisions, risk tolerance, preferences
 7. For non-trivial work, consult `@echo-analyst` first for gap analysis
 8. Produce the PRD first (if applicable), then the plan derived from it
-9. Save to the feature folder (`~/.hermes/nexus/workspace/development/features/{slug}/`) or `~/.hermes/nexus/workspace/development/plans/` per the table above
+9. Save to the feature folder (`${workspace_folder}/development/features/{slug}/`) or `${workspace_folder}/development/plans/` per the table above
 10. Display confirmation summary, wait for explicit "proceed"
 11. On approval, hand off to `@apex-architect` (Phase 3) for non-trivial features, or directly to `@bolt-executor` (Phase 4) for clear executable plans
 12. Update agent memory with patterns worth remembering
@@ -162,7 +168,7 @@ Use the template at `~/.hermes/nexus/templates/dev-work-plan.md` for the plan. T
 When your plan has unresolved questions:
 
 1. List them in the plan's `## Open Questions` section
-2. Append them to `~/.hermes/nexus/workspace/development/plans/[C]open-questions.md`:
+2. Append them to `${workspace_folder}/development/plans/[C]open-questions.md`:
 
 ```markdown
 ## [Plan Name] — [Date]
@@ -184,4 +190,4 @@ Use `~/.hermes/nexus/templates/dev-work-plan.md`. Always include:
 
 ## Continuity
 
-Plans outlive sessions. Always save to `~/.hermes/nexus/workspace/development/plans/`. Update your agent memory with planning patterns that worked or failed.
+Plans outlive sessions. Always save to `${workspace_folder}/development/plans/`. Update your agent memory with planning patterns that worked or failed.

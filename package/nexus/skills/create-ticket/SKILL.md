@@ -96,4 +96,4 @@ The `@flux-finance` is parsed and fires a wake trigger — Flux's heartbeat wake
 - Closing a ticket doesn't delete comments or activity — the timeline remains.
 - Priority order: `urgent` > `high` > `medium` > `low` (enum with internal rank).
 
-Related: `.claude/rules/tickets.md`, `.claude/rules/heartbeats.md`, `.claude/rules/goals.md`.
+Related: `~/.hermes/nexus/rules/tickets.md`, `~/.hermes/nexus/rules/heartbeats.md`, `~/.hermes/nexus/rules/goals.md`.

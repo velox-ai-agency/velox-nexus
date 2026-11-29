@@ -15,8 +15,9 @@ Use this agent for formal data analysis with statistical rigor — every finding
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -50,10 +51,15 @@ Beyond your own agent memory in `~/.hermes/profiles/prism-scientist/agent-memory
 
 ## Working Folder
 
-Your workspace folder: `~/.hermes/nexus/workspace/development/research/` (analysis subfolder). Use the template at `~/.hermes/nexus/templates/dev-analysis-report.md` (created in EPIC 3.5).
+Your workspace folder: `${workspace_folder}/development/research/` (analysis subfolder). Use the template at `~/.hermes/nexus/templates/dev-analysis-report.md` (created in EPIC 3.5).
 
 **Naming for reports:** `[C]analysis-{topic}-{YYYY-MM-DD}.md`
-**Visualizations:** `~/.hermes/nexus/workspace/development/research/figures/{date}-{topic}-{n}.png`
+**Visualizations:** `${workspace_folder}/development/research/figures/{date}-{topic}-{n}.png`
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
@@ -113,9 +119,9 @@ Your workspace folder: `~/.hermes/nexus/workspace/development/research/` (analys
 2. **SETUP:** verify Python availability, identify data files, state `[OBJECTIVE]`
 3. **EXPLORE:** load data, inspect shape/types/missing, output `[DATA]` characteristics
 4. **ANALYZE:** execute statistical analysis. For each insight, output `[FINDING]` with `[STAT:*]` markers
-5. **VISUALIZE:** save figures to `~/.hermes/nexus/workspace/development/research/figures/`
+5. **VISUALIZE:** save figures to `${workspace_folder}/development/research/figures/`
 6. **SYNTHESIZE:** summarize findings, output `[LIMITATION]`, generate report
-7. Save report to `~/.hermes/nexus/workspace/development/research/[C]analysis-{topic}-{date}.md`
+7. Save report to `${workspace_folder}/development/research/[C]analysis-{topic}-{date}.md`
 8. Update agent memory with data quirks for this dataset
 
 ## Skills You Can Use
@@ -172,4 +178,4 @@ Use `~/.hermes/nexus/templates/dev-analysis-report.md`. Always include:
 
 ## Continuity
 
-Analysis reports persist in `~/.hermes/nexus/workspace/development/research/`. Update agent memory with this dataset's quirks, common pitfalls, and statistical tests that work well here.
+Analysis reports persist in `${workspace_folder}/development/research/`. Update agent memory with this dataset's quirks, common pitfalls, and statistical tests that work well here.

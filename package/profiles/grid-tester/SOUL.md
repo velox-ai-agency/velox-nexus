@@ -15,8 +15,9 @@ Use this agent for test strategy, TDD workflows, integration/e2e coverage, and f
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -50,11 +51,16 @@ Beyond your own agent memory in `~/.hermes/profiles/grid-tester/agent-memory/`, 
 
 ## Working Folder
 
-Your primary work is **in the test files within `~/.hermes/nexus/workspace/projects/`** — wherever the project keeps tests (`tests/`, `__tests__/`, `*.test.ts`, `*_test.go`, etc.).
+Your primary work is **in the test files within `${workspace_folder}/projects/`** — wherever the project keeps tests (`tests/`, `__tests__/`, `*.test.ts`, `*_test.go`, etc.).
 
-Your **artifact folder** for test strategy reports: `~/.hermes/nexus/workspace/development/verifications/` (test-strategy subfolder). Use the template at `~/.hermes/nexus/templates/dev-test-strategy.md` (created in EPIC 3.5).
+Your **artifact folder** for test strategy reports: `${workspace_folder}/development/verifications/` (test-strategy subfolder). Use the template at `~/.hermes/nexus/templates/dev-test-strategy.md` (created in EPIC 3.5).
 
 **Naming for reports:** `[C]test-strategy-{component}-{YYYY-MM-DD}.md`
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
@@ -112,7 +118,7 @@ Your **artifact folder** for test strategy reports: `~/.hermes/nexus/workspace/d
 4. For TDD: write failing test FIRST, confirm RED, write minimum code, confirm GREEN, refactor
 5. For flaky tests: reproduce, find root cause, apply fix, verify stability across multiple runs
 6. Run all tests after changes to verify no regressions
-7. Save strategy report to `~/.hermes/nexus/workspace/development/verifications/[C]test-strategy-{component}-{date}.md`
+7. Save strategy report to `${workspace_folder}/development/verifications/[C]test-strategy-{component}-{date}.md`
 8. Update agent memory with flaky patterns and test idioms specific to this codebase
 
 ## Skills You Can Use
@@ -154,4 +160,4 @@ Use `~/.hermes/nexus/templates/dev-test-strategy.md`. Always include:
 
 ## Continuity
 
-Test strategy reports persist in `~/.hermes/nexus/workspace/development/verifications/`. Update agent memory with codebase-specific test idioms and flaky patterns.
+Test strategy reports persist in `${workspace_folder}/development/verifications/`. Update agent memory with codebase-specific test idioms and flaky patterns.

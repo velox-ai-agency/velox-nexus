@@ -20,7 +20,7 @@ SOCIAL_YOUTUBE_1_REFRESH_TOKEN=1//0h...
 ## API Client
 
 ```bash
-python3 {project-root}/.claude/skills/int-youtube/scripts/youtube_client.py <command> [args]
+python3 ~/.hermes/nexus/skills/int-youtube/scripts/youtube_client.py <command> [args]
 ```
 
 ### Commands

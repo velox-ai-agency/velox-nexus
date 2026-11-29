@@ -54,9 +54,9 @@ Bling rotates the refresh token on every refresh, so **always** use this client 
 ### Calling the client
 
 ```bash
-python3 .claude/skills/int-bling/scripts/bling_client.py GET /produtos --params page=1 limit=50
-python3 .claude/skills/int-bling/scripts/bling_client.py POST /contatos --body '{"nome":"Acme","tipo":"J","numeroDocumento":"12345678000100"}'
-python3 .claude/skills/int-bling/scripts/bling_client.py PUT /produtos/123 --body '{"preco":99.90}'
+python3 ~/.hermes/nexus/skills/int-bling/scripts/bling_client.py GET /produtos --params page=1 limit=50
+python3 ~/.hermes/nexus/skills/int-bling/scripts/bling_client.py POST /contatos --body '{"nome":"Acme","tipo":"J","numeroDocumento":"12345678000100"}'
+python3 ~/.hermes/nexus/skills/int-bling/scripts/bling_client.py PUT /produtos/123 --body '{"preco":99.90}'
 ```
 
 The client prints the JSON response to stdout and logs errors to stderr.

@@ -102,7 +102,17 @@ for pdir in "$PKG"/profiles/*/; do
     # still refresh SOUL + rules so upgrades land
     run cp "$pdir/SOUL.md" "$dest/SOUL.md" 2>/dev/null || true
     [[ -d "$pdir/rules" ]] && run cp -R "$pdir/rules" "$dest/" 2>/dev/null || true
+    [[ -f "$pdir/profile.yaml" ]] && run cp "$pdir/profile.yaml" "$dest/profile.yaml" 2>/dev/null || true
+    [[ -f "$pdir/config.yaml" ]] && run cp "$pdir/config.yaml" "$dest/config.yaml" 2>/dev/null || true
     continue
+  fi
+
+  # description: prefer profile.yaml (single source of truth); fall back to SOUL head only if missing
+  if [[ -f "$pdir/profile.yaml" ]]; then
+    desc="$(sed -n 's/^description:[[:space:]]*//p' "$pdir/profile.yaml" | head -n 1)"
+    [[ "$desc" == \"*\" ]] && desc="${desc:1:${#desc}-2}"
+  else
+    desc="$(head -c 180 "$pdir/SOUL.md" | tr '\n' ' ')"
   fi
 
   # create via CLI when available (seeds Hermes built-in skills), else raw mkdir
@@ -111,7 +121,7 @@ for pdir in "$PKG"/profiles/*/; do
       echo "  [dry] hermes profile create $agent --clone"
     else
       "$HERMES_BIN" profile create "$agent" --clone --description \
-        "$(head -c 180 "$pdir/SOUL.md" | tr '\n' ' ')" >/dev/null 2>&1 || true
+        "$desc" >/dev/null 2>&1 || true
     fi
   fi
   run mkdir -p "$dest" "$dest/skills" "$dest/agent-memory"
@@ -119,6 +129,8 @@ for pdir in "$PKG"/profiles/*/; do
   run cp "$pdir/SOUL.md" "$dest/SOUL.md"
   [[ -d "$pdir/rules" ]] && run cp -R "$pdir/rules" "$dest/"
   [[ -d "$pdir/agent-memory" ]] && run cp -R "$pdir/agent-memory" "$dest/" 2>/dev/null || true
+  [[ -f "$pdir/profile.yaml" ]] && run cp "$pdir/profile.yaml" "$dest/profile.yaml" 2>/dev/null || true
+  [[ -f "$pdir/config.yaml" ]] && run cp "$pdir/config.yaml" "$dest/config.yaml" 2>/dev/null || true
 
   created=$((created+1))
 done

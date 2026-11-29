@@ -5,7 +5,6 @@ compatibility: Requires gog CLI tool with email access
 metadata:
   author: gog-skills
   version: "1.0"
-allowed-tools: Bash(gog:*) Read Write
 ---
 
 # Follow-up & Nudge Tracking
@@ -624,7 +623,7 @@ To safely test this skill using only `user@example.com`:
 
 **Test 1: Add Follow-up (Safe)**
 
-In Claude Code:
+In Hermes:
 1. Send yourself an email or use existing email ID
 2. Load gog-followups skill
 3. Say: "Track follow-up for email [id]"

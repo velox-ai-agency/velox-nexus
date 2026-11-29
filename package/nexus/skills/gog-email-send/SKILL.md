@@ -7,7 +7,6 @@ metadata:
   version: "1.0"
   disable-model-invocation: true
   requires-explicit-confirmation: true
-allowed-tools: Bash(gog:*) Read
 ---
 
 # Email Sending with Confirmation
@@ -416,7 +415,7 @@ To safely test this skill using only `user@example.com`:
 
 **Test 1: Confirmation Blocking (Always Safe)**
 
-In Claude Code:
+In Hermes:
 1. Load gog-email-send skill
 2. Create a draft to self via gog-email-draft skill
 3. Say: "Send this draft" (without "YES, SEND")

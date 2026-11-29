@@ -40,7 +40,7 @@ Prevents orphaned locks from crashed runs.
 
 ## Mentions
 
-Comment body with `@agent-slug` (regex `@([a-z0-9-]+)`):
+Comment body with `@profile-slug` (regex `@([a-z0-9-]+)`):
 - Parser matches against known agent slugs (`.claude/agents/*.md`)
 - For each mention with an enabled heartbeat: insert `heartbeat_triggers` row with `trigger_type='mention'`
 - Dispatcher wakes the agent on next debounce window (30s)

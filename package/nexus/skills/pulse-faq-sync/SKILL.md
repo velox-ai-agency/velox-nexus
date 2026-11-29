@@ -113,7 +113,7 @@ Filter issues that are questions or recurring bugs.
 Use `/int-whatsapp` to fetch messages from groups:
 
 ```bash
-python3 {project-root}/.claude/skills/int-whatsapp/scripts/whatsapp_client.py messages_24h
+python3 ~/.hermes/nexus/skills/int-whatsapp/scripts/whatsapp_client.py messages_24h
 ```
 
 Filter messages that are questions (end in ?, ask for help, report errors, ask for configuration guidance). Mark source as "WhatsApp {group name}".

@@ -24,9 +24,9 @@ On-demand parallel agent spawning. When a task is too big for one agent and the 
 
 1. **Decompose** the task into N independent streams
 2. **Assign** each stream to the most appropriate agent (apex / bolt / lens / etc.)
-3. **Spawn** agents in parallel via Task tool
-4. **Collect** results as they return
-5. **Synthesize** into a unified output
+3. **Delegate** each stream to its assigned profile with a sequential `delegate_task` call — start the next stream only after the previous one has finished and its output has been checked. For large, multi-session, or parallel-independent work only, use Kanban instead: `kanban_create(title=..., assignee=<profile-slug>, body=...)`, `kanban_link(parent_id, child_id)` to hang streams under one parent, `kanban_complete(task_id=..., summary=...)` when a stream finishes, `kanban_block(reason=<exact reason>)` on failure, and `kanban_request_review` as the review gate
+4. **Collect** results and verify each stream's output before moving on
+5. **Synthesize** into a unified output and verify the combined result before finalizing
 6. Save to `workspace/development/research/[C]team-{topic}-{date}.md`
 
 ## Streams Example

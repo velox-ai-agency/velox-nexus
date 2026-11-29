@@ -26,13 +26,13 @@ For each configured YouTube account:
 
 ```bash
 # Stats do canal
-python3 {project-root}/.claude/skills/int-youtube/scripts/youtube_client.py channel_stats
+python3 ~/.hermes/nexus/skills/int-youtube/scripts/youtube_client.py channel_stats
 
 # Últimos vídeos com métricas
-python3 {project-root}/.claude/skills/int-youtube/scripts/youtube_client.py recent_videos 1 20
+python3 ~/.hermes/nexus/skills/int-youtube/scripts/youtube_client.py recent_videos 1 20
 
 # Resumo de todas as contas
-python3 {project-root}/.claude/skills/int-youtube/scripts/youtube_client.py summary
+python3 ~/.hermes/nexus/skills/int-youtube/scripts/youtube_client.py summary
 ```
 
 ### Step 3 — Compare with previous period
@@ -53,7 +53,7 @@ Read previous report from `workspace/social/reports/youtube/` if it exists. Calc
 
 ### Step 5 — Generate HTML
 
-Use template `.claude/templates/html/custom/social-analytics-report.html` with `{{REPORT_TYPE}}` = "YouTube Daily/Weekly/Monthly".
+Use template `~/.hermes/nexus/templates/html/custom/social-analytics-report.html` with `{{REPORT_TYPE}}` = "YouTube Daily/Weekly/Monthly".
 
 If it is the only configured platform, adapt the template to focus on YouTube (do not show an empty cross-platform comparison table).
 

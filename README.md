@@ -56,6 +56,27 @@ python3 build_package.py      # reads ~/.hermes/profiles + gh-source, writes pac
 cd ../package && tar -czf ../nexus-package.tar.gz .
 ```
 
+## Execution modes
+
+`helm-conductor` picks the mode before starting any project and writes the choice + reason at the top of the project's `RUN-LOG.md`.
+
+- **Default — sequential `delegate_task`:** small/medium projects that fit in one session with dependent steps. Order: `echo-analyst` → `compass-planner` → `canvas-designer` → `bolt-executor` → `grid-tester` and `probe-qa` → `lens-reviewer` → `raven-critic` → `oath-verifier`. Each step starts only after the previous one has finished and its output was checked. If unsure, use `delegate_task`; never switch mode mid-project without telling Hisham.
+- **Exception — Hermes Kanban:** only for large projects, work spanning multiple sessions, or independent parts that can run in parallel. Cards are linked with `kanban_link`, end with `kanban_complete(summary=...)`, and failures use `kanban_block(reason=...)` with the exact reason.
+
+Both the Kanban dispatcher and the decomposer are disabled in `package/profiles/helm-conductor/config.yaml` (`dispatch_in_gateway: false`, `auto_decompose: false`). Nothing auto-runs: start work manually with `/kanban dispatch --max 3` in chat or `hermes kanban dispatch` in the terminal, and check first with `--dry-run`. There is no built-in approval gate — control comes from the disabled dispatcher.
+
+After every step, `helm-conductor` appends one entry to `RUN-LOG.md` in the project folder: role, status (`done` or `failed`), what was done, files changed, how it was verified, and the exact reason if it failed. A failure stops the run and asks Hisham before continuing.
+
+## Disabled skills
+
+Seven skills were moved out of the active library to `package/nexus/disabled-skills/`: `plugin-install`, `plugin-uninstall`, `plugin-update`, `plugin-list`, `plugin-health`, `plugin-marketplace`, and `plugin-security-scan`.
+
+They call EvoNexus `/api/plugins` endpoints, which do not exist in this Hermes distribution. With them no longer in `skills/`, the installer's skill materialiser skips them. The skill map still lists them, so the installer reports them as missing — that is expected, not an error.
+
 ## License
 
-All 38 agent SOUL.md files, skills, routines, and rules are proprietary Velox-AI intellectual property. See `LICENSE` (Apache 2.0 + EvoNexus conditions).
+The original EvoNexus project is licensed under the Apache License, Version 2.0 by its original authors (EvoNexus / Evo Foundation). A copy of the license is available at http://www.apache.org/licenses/LICENSE-2.0.
+
+This repository redistributes that work with the EvoNexus-specific additional conditions recorded in `LICENSE`: the LOGO and copyright information in EvoNexus frontend components may not be removed or modified, and a clear notification that EvoNexus is in use must be displayed when it is part of any project (including closed-source systems). This repository also adds Velox-AI modifications and packaging.
+
+See `LICENSE` for the full terms and conditions.

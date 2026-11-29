@@ -16,16 +16,16 @@ Quick context persistence for engineering sessions. Save decisions, gotchas, or 
 - Quick "remember this for next session" notes
 
 ## Do Not Use When
-- The note is already covered by an agent's memory folder → write to `.claude/agent-memory/{agent}/` instead
+- The note is already covered by an agent's memory folder → write to `~/.hermes/profiles/<agent>/agent-memory/` instead
 - The note is shared workspace knowledge → write to `memory/` (mempalace owns this)
 - The note is ephemeral (current conversation only) → don't persist it
 
 ## Storage Location
 
 Engineering layer notes go to the relevant agent's memory folder:
-- Architecture decision → `.claude/agent-memory/apex-architect/`
-- Bug pattern → `.claude/agent-memory/hawk-debugger/`
-- Test idiom → `.claude/agent-memory/grid-tester/`
+- Architecture decision → `~/.hermes/profiles/apex-architect/agent-memory/`
+- Bug pattern → `~/.hermes/profiles/hawk-debugger/agent-memory/`
+- Test idiom → `~/.hermes/profiles/grid-tester/agent-memory/`
 - etc.
 
 If the note doesn't fit any single agent, save to `workspace/development/research/[C]remember-{topic}-{date}.md`.

@@ -12,7 +12,7 @@ Configure outbound notifications for engineering layer events: long-running task
 ## Use When
 - You want to be notified when `dev-autopilot` finishes (it can take minutes)
 - You want CI / build failure alerts in Telegram or Discord
-- You want `@vault-security` to ping you on CRITICAL findings
+- You want a sequential `delegate_task` call to the `vault-security` profile to ping you on CRITICAL findings, verifying the result before the next step. For large, multi-session, or parallel-independent alert runs, use a Kanban task instead: `kanban_create(title=..., assignee=<profile-slug>, body=...)`, `kanban_link(parent_id, child_id)`, `kanban_complete(task_id=..., summary=...)`, and `kanban_block(reason=<exact reason>)` on failure
 
 ## Channels Supported
 - **Telegram** — via the existing EvoNexus `int-telegram` integration
@@ -24,9 +24,9 @@ Configure outbound notifications for engineering layer events: long-running task
 ### Step 1 — Pick the trigger
 Common triggers:
 - `dev-autopilot` completion
-- `@vault-security` CRITICAL finding
-- `@oath-verifier` FAIL verdict
-- `@hawk-debugger` 3-failure circuit breaker
+- Sequential `delegate_task` to `vault-security` — CRITICAL finding
+- Sequential `delegate_task` to `oath-verifier` — FAIL verdict
+- Sequential `delegate_task` to `hawk-debugger` — 3-failure circuit breaker
 
 ### Step 2 — Pick the channel
 - Telegram (uses existing bot via `int-telegram`)
@@ -34,7 +34,7 @@ Common triggers:
 - Slack (needs webhook URL)
 
 ### Step 3 — Configure
-Save webhook config to `.claude/settings.json` or env vars:
+Save webhook config to `~/.hermes/config.yaml` or env vars:
 
 ```json
 {
@@ -72,5 +72,5 @@ Notification message format:
 ## Pairs With
 - `int-telegram` (for Telegram delivery)
 - `dev-autopilot` (most common notification source)
-- `@vault-security` (CRITICAL finding alerts)
+- `vault-security` profile via sequential `delegate_task` — CRITICAL finding alerts
 - `update-config` (built-in skill for settings edits)

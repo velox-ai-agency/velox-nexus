@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 def _load_dotenv():
-    """Load .env from .claude/ directory."""
+    """Load .env file with API credentials."""
     env_path = Path(__file__).resolve().parents[4] / ".env"
     if not env_path.exists():
         return

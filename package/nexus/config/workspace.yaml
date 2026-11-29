@@ -8,3 +8,6 @@ company: "Velox-AI"
 timezone: "Africa/Cairo"
 language: "ar"
 port: 8080
+
+# Single source of truth for the workspace folder; agents resolve ${workspace_folder}/ from this key.
+workspace_folder: "~/.hermes/nexus/workspace"

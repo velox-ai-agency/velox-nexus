@@ -19,7 +19,7 @@ SOCIAL_LINKEDIN_1_PERSON_URN=urn:li:person:YOUR_URN
 ## API Client
 
 ```bash
-python3 {project-root}/.claude/skills/int-linkedin/scripts/linkedin_client.py <command> [args]
+python3 ~/.hermes/nexus/skills/int-linkedin/scripts/linkedin_client.py <command> [args]
 ```
 
 ### Commands

@@ -1,6 +1,6 @@
 ---
 name: create-integration
-description: "Create a new custom integration (API/service wrapper) for the workspace. Guides the user through defining the integration's slug, display name, description, category, and required env keys. Writes .claude/skills/custom-int-{slug}/SKILL.md via POST /api/integrations/custom. Use when the user says 'create an integration', 'add a new integration', 'new custom integration', 'I want to connect X to the workspace', or wants to wire up a new external API/service."
+description: "Create a new custom integration (API/service wrapper) for the workspace. Guides the user through defining the integration's slug, display name, description, category, and required env keys. Writes ~/.hermes/nexus/skills/custom-int-{slug}/SKILL.md via POST /api/integrations/custom. Use when the user says 'create an integration', 'add a new integration', 'new custom integration', 'I want to connect X to the workspace', or wants to wire up a new external API/service."
 ---
 
 # Create Custom Integration
@@ -10,7 +10,7 @@ Guide the user through creating a new custom integration — a wrapper around an
 ## What You're Building
 
 A custom integration is a skill with the `custom-int-` prefix:
-- Lives in `.claude/skills/custom-int-{slug}/SKILL.md`
+- Lives in `~/.hermes/nexus/skills/custom-int-{slug}/SKILL.md`
 - Gitignored (personal to the workspace, not shipped)
 - Appears in the dashboard `/integrations` page under the "Custom Integrations" section
 - Documents the env keys, auth method, and example calls so agents know how to use it
@@ -52,7 +52,7 @@ if slug in taken or f"int-{slug}" in taken or f"custom-int-{slug}" in taken:
 Also grep the filesystem as a safety check:
 
 ```bash
-ls .claude/skills/int-{slug} .claude/skills/custom-int-{slug} 2>/dev/null
+ls ~/.hermes/nexus/skills/int-{slug} ~/.hermes/nexus/skills/custom-int-{slug} 2>/dev/null
 ```
 
 ## Step 3: Call the API
@@ -72,7 +72,7 @@ integration = evo.post("/api/integrations/custom", {
 print(json.dumps(integration))
 ```
 
-The backend creates `.claude/skills/custom-int-{slug}/SKILL.md` with a template that documents setup, env keys, and usage. Response shape matches the standard integration entry (with `kind: "custom"`).
+The backend creates `~/.hermes/nexus/skills/custom-int-{slug}/SKILL.md` with a template that documents setup, env keys, and usage. Response shape matches the standard integration entry (with `kind: "custom"`).
 
 ## Step 4: Add env keys to .env
 
@@ -93,7 +93,7 @@ The backend creates a minimal template. The user (or an agent they delegate to) 
 - Example calls with `from dashboard.backend.sdk_client import evo` OR direct HTTP using `requests` / `httpx`
 - Rate limits, quirks, response shapes
 
-Offer to open the file for editing or to delegate to a specialist agent (e.g., `@apex-architect` for architecture review, `@quill-writer` for docs polish).
+Offer to open the file for editing or route the work to a specialist via a sequential `delegate_task` call to the named profile — e.g., `apex-architect` for architecture review or `quill-writer` for docs polish — checking the result before the next step. For large, multi-session, or parallel-independent work only, use a Kanban task instead: `kanban_create(title=..., assignee=<profile-slug>, body=...)`, `kanban_link(parent_id, child_id)`, `kanban_complete(task_id=..., summary=...)`, and `kanban_block(reason=<exact reason>)` on failure.
 
 ## Step 6: Show what happens next
 
@@ -108,7 +108,7 @@ Explain to the user:
 ## Notes
 
 - If the user just wants to describe a local script (no external API), suggest `create-routine` or `create-command` instead.
-- If the integration needs complex state (OAuth tokens, pagination cursors), recommend the user ask `@apex-architect` to design the adapter before filling in SKILL.md.
-- Custom integrations share the same discoverability as core ones — mentioning them in an agent chat (`@agent please call my airtable integration`) works once the env is set.
+- If the integration needs complex state (OAuth tokens, pagination cursors), recommend delegating the adapter design to the `apex-architect` profile via a sequential `delegate_task` call, verifying its output before filling in SKILL.md.
+- Custom integrations share the same discoverability as core ones — asking in an agent chat (for example, "please call my airtable integration") works once the env is set.
 
-Related: `.claude/rules/integrations.md`, `.claude/rules/skills.md`, `create-agent`, `create-command`.
+Related: `~/.hermes/nexus/rules/integrations.md`, `~/.hermes/nexus/rules/skills.md`, `create-agent`, `create-command`.

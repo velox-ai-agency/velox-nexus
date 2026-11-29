@@ -7,6 +7,7 @@
 | **Linear** | MCP | Development issues and projects |
 | **GitHub** | MCP + CLI (gh) | PRs, issues, releases (Evolution repos) |
 | **Canva** | MCP | Create and edit designs and presentations |
+| **Stitch** | MCP | Generate UI screens via Stitch; export HTML/CSS for bolt-executor |
 | **Notion** | MCP | Knowledge base |
 | **Telegram** | MCP + Bot | Messages, notifications, commands |
 | **Computer Use** | MCP | Desktop control (screenshots, clicks, typing) |

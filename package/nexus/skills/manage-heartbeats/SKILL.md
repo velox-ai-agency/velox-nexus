@@ -110,4 +110,4 @@ Confirm with user before forcing. Disable first, then delete once runs stop.
 - UI equivalent: `/scheduler` → Heartbeats tab. The skill is useful for scripted management or when Davidson prefers CLI.
 - Cost visibility: `/costs` shows heartbeat cost per agent alongside routine costs.
 
-Related: `.claude/rules/heartbeats.md`, `/create-heartbeat`.
+Related: `~/.hermes/nexus/rules/heartbeats.md`, `/create-heartbeat`.

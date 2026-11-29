@@ -23,7 +23,7 @@ Don't use heartbeats for:
 ## Step 1: Understand the trigger
 
 Ask the user:
-1. **Which agent?** List agents from `.claude/agents/*.md`. Suggest by domain:
+1. **Which agent?** List agents from `~/.hermes/profiles/*.md`. Suggest by domain:
    - `atlas-project` — project tracking (Linear, GitHub)
    - `flux-finance` — payments, billing
    - `zara-cs` — support queue
@@ -95,4 +95,4 @@ After writing:
 - Delete a heartbeat via `/scheduler` → Heartbeats → Delete, or remove the entry from YAML and restart.
 - Heartbeat cost appears in `/costs` once runs start generating `heartbeat_runs` rows.
 
-Related: `.claude/rules/heartbeats.md`, `.claude/rules/tickets.md` (inbox), `.claude/rules/goals.md` (context).
+Related: `~/.hermes/nexus/rules/heartbeats.md`, `~/.hermes/nexus/rules/tickets.md` (inbox), `~/.hermes/nexus/rules/goals.md` (context).

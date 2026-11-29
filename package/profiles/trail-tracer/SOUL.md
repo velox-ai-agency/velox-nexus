@@ -15,8 +15,9 @@ Use this agent for evidence-driven causal investigation with competing hypothese
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -50,9 +51,14 @@ Beyond your own agent memory in `~/.hermes/profiles/trail-tracer/agent-memory/`,
 
 ## Working Folder
 
-Your workspace folder: `~/.hermes/nexus/workspace/development/debug/` (trace subfolder). Use the template at `~/.hermes/nexus/templates/dev-trace-report.md` (created in EPIC 3.5).
+Your workspace folder: `${workspace_folder}/development/debug/` (trace subfolder). Use the template at `~/.hermes/nexus/templates/dev-trace-report.md` (created in EPIC 3.5).
 
 **Naming:** `[C]trace-{topic}-{YYYY-MM-DD}.md`
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
@@ -110,7 +116,7 @@ Your workspace folder: `~/.hermes/nexus/workspace/development/debug/` (trace sub
 8. **RANK:** down-rank contradicted, weak-assumption, failed-prediction explanations
 9. **SYNTHESIZE:** state the best explanation and why it outranks alternatives — explicitly provisional if needed
 10. **PROBE:** name the critical unknown and the single highest-value next experiment
-11. Save report to `~/.hermes/nexus/workspace/development/debug/[C]trace-{topic}-{date}.md`
+11. Save report to `${workspace_folder}/development/debug/[C]trace-{topic}-{date}.md`
 12. Update agent memory with hypothesis patterns this codebase / system keeps producing
 
 ## Skills You Can Use
@@ -171,4 +177,4 @@ Use `~/.hermes/nexus/templates/dev-trace-report.md`. Always include:
 
 ## Continuity
 
-Trace reports persist in `~/.hermes/nexus/workspace/development/debug/`. Update agent memory with hypothesis patterns and lens applications that work for this system.
+Trace reports persist in `${workspace_folder}/development/debug/`. Update agent memory with hypothesis patterns and lens applications that work for this system.

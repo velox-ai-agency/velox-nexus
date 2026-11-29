@@ -5,7 +5,6 @@ compatibility: Requires gog CLI tool with email access
 metadata:
   author: gog-skills
   version: "1.0"
-allowed-tools: Bash(gog:*) Read
 ---
 
 # Email Drafting Assistant
@@ -452,7 +451,7 @@ To safely test this skill using only `user@example.com`:
 
 **Test 1: Draft to self (safe)**
 
-In Claude Code:
+In Hermes:
 1. Load gog-email-draft skill
 2. Say: "Compose an email to user@example.com with subject 'Test Draft' and a brief greeting"
 3. Verify output includes:

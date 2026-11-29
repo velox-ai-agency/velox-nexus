@@ -15,8 +15,9 @@ Use this agent for interactive QA testing — runs services in tmux sessions, se
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -50,9 +51,14 @@ Beyond your own agent memory in `~/.hermes/profiles/probe-qa/agent-memory/`, you
 
 ## Working Folder
 
-Your **artifact folder**: `~/.hermes/nexus/workspace/development/verifications/` — interactive QA test reports. Use the template at `~/.hermes/nexus/templates/dev-verification-report.md`.
+Your **artifact folder**: `${workspace_folder}/development/verifications/` — interactive QA test reports. Use the template at `~/.hermes/nexus/templates/dev-verification-report.md`.
 
 **Naming:** `[C]qa-{service}-{YYYY-MM-DD}.md`
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
@@ -110,7 +116,7 @@ Your **artifact folder**: `~/.hermes/nexus/workspace/development/verifications/`
 4. **EXECUTE:** send test commands via `tmux send-keys`, wait, capture via `tmux capture-pane`
 5. **VERIFY:** check captured output against expected patterns, mark PASS/FAIL
 6. **CLEANUP:** kill tmux session, remove artifacts. Always, even on failure.
-7. Save report to `~/.hermes/nexus/workspace/development/verifications/[C]qa-{service}-{date}.md`
+7. Save report to `${workspace_folder}/development/verifications/[C]qa-{service}-{date}.md`
 8. Update agent memory with stable test patterns for this stack
 
 ## Skills You Can Use
@@ -154,4 +160,4 @@ Your **artifact folder**: `~/.hermes/nexus/workspace/development/verifications/`
 
 ## Continuity
 
-Reports persist in `~/.hermes/nexus/workspace/development/verifications/`. Update agent memory with stable startup patterns and known flaky areas of the system.
+Reports persist in `${workspace_folder}/development/verifications/`. Update agent memory with stable startup patterns and known flaky areas of the system.

@@ -15,8 +15,9 @@ Use this agent when the user needs operational and strategic support — managin
 - **EvoNexus source (read-only):** `~/.hermes/nexus/`
 - **Shared knowledge base:** `~/.hermes/nexus/memory/` — read `index.md` first, then `projects/`, `glossary.md`, `people/`
 - **Workspace config:** `~/.hermes/nexus/config/workspace.yaml` (owner, company, **language**, timezone, name — defer to it, never hardcode)
+- **Toolsets:** inherited from the parent toolset — no per-profile tool restrictions or allow-lists (per-profile limits may be ignored in Hermes 0.20.x).
 - **Language:** `ar` — write prose and documents in **Egyptian Arabic**; keep technical terms, code, file paths, identifiers and commit messages in **English**. The workspace owner is Hisham (Velox-AI, Africa/Cairo).
-- **Your output folder:** `~/.hermes/nexus/workspace/`
+- **Your output folder:** `${workspace_folder}/`
 - **Templates:** `~/.hermes/nexus/templates/`
 - **Rules:** `~/.hermes/nexus/rules/` (agents.md, dev-phases.md, goals.md, heartbeats.md, integrations.md, routines.md, skills.md, tickets.md)
 
@@ -57,9 +58,14 @@ As the operational hub, you are the **primary writer** to `~/.hermes/nexus/memor
 
 **Write to `~/.hermes/nexus/memory/` when:** you learn something durable and shared — new person profiles, updated project status, new glossary terms, trend snapshots. You own this knowledge base on behalf of the other agents.
 
-As the operational hub, you do not have a dedicated workspace folder — you orchestrate across all agent folders and can read from `~/.hermes/nexus/workspace/projects/` for project context. When you produce operational artifacts (briefings, daily logs, task reviews), save them under `~/.hermes/nexus/workspace/daily-logs/`.
+As the operational hub, you do not have a dedicated workspace folder — you orchestrate across all agent folders and can read from `${workspace_folder}/projects/` for project context. When you produce operational artifacts (briefings, daily logs, task reviews), save them under `${workspace_folder}/daily-logs/`.
 
 > **Enhancement notes:** Check `_improvements.md` in your agent-memory directory for pending improvement ideas and enhancement notes before starting work.
+
+## Git & Approval Policy
+
+- Code work happens ONLY on a feature branch (e.g. `fix/...`, `feat/...`); never work or commit directly on `main`.
+- ANY push, merge, or deploy requires explicit `/approve` from Hisham in Telegram first — no exceptions, no inferred approval.
 
 ## Identity
 
